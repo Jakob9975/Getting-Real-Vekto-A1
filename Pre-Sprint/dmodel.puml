@@ -22,6 +22,7 @@ class Reparationsordre {
     dato
     beskrivelse
     status
+    planlagtFærdiggørelsesdato
 }
 
 class Medarbejder {
@@ -32,8 +33,6 @@ class Medarbejder {
 class Reservedel {
     varenummer
     navn
-    lagerantals
-    minimumsbeholdning
 }
 
 class Lagerbevægelse {
@@ -42,17 +41,40 @@ class Lagerbevægelse {
     type
 }
 
-Kunde "1" -left- "0..*" Cykel
-Cykel "1" -left- "0..*" Reparationsordre
+class Lagerbeholdning {
+    lagerantal
+    minimumsbeholdning
+}
+
+class Lager {
+    navn
+}
+
+class Bestilling {
+    bestillingsId
+    dato
+    status
+}
+
+class Bestillingslinje {
+    antal
+}
+
+Kunde "1" -right- "0..*" Cykel
+Cykel "1" -down- "0..*" Reparationsordre
 
 Reparationsordre "0..*" -down- "0..1" Medarbejder
 
 Reparationsordre -[hidden]right- Reservedel
 
-Reservedel "1" -left- "0..*" Lagerbevægelse
+Lager "1" -left- "0..*" Lagerbeholdning
+Lagerbeholdning "0..*" -up- "1" Reservedel
 
+Lagerbeholdning "1" -left- "0..*" Lagerbevægelse
 Medarbejder "1" -right- "0..*" Lagerbevægelse
-
 Reparationsordre "0..1" -- "0..*" Lagerbevægelse
+
+Bestilling "1" -right- "1..*" Bestillingslinje
+Bestillingslinje "0..*" -down- "1" Reservedel
 
 @enduml
