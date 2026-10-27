@@ -1,0 +1,58 @@
+
+@startuml
+hide circle
+hide empty members
+skinparam backgroundColor white
+skinparam linetype ortho
+skinparam nodesep 60
+skinparam ranksep 70
+
+class Kunde {
+    navn
+    telefonnummer
+}
+
+class Cykel {
+    mærke
+    model
+}
+
+class Reparationsordre {
+    ordreId
+    dato
+    beskrivelse
+    status
+}
+
+class Medarbejder {
+    navn
+    rolle
+}
+
+class Reservedel {
+    varenummer
+    navn
+    lagerantals
+    minimumsbeholdning
+}
+
+class Lagerbevægelse {
+    dato
+    antal
+    type
+}
+
+Kunde "1" -left- "0..*" Cykel
+Cykel "1" -left- "0..*" Reparationsordre
+
+Reparationsordre "0..*" -down- "0..1" Medarbejder
+
+Reparationsordre -[hidden]right- Reservedel
+
+Reservedel "1" -left- "0..*" Lagerbevægelse
+
+Medarbejder "1" -right- "0..*" Lagerbevægelse
+
+Reparationsordre "0..1" -- "0..*" Lagerbevægelse
+
+@enduml
