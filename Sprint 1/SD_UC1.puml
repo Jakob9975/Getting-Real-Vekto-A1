@@ -1,0 +1,45 @@
+@startuml
+hide footbox
+
+skinparam backgroundColor white
+skinparam ActorStyle stickman
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam ActorFontColor black
+
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ParticipantFontColor black
+
+skinparam SequenceLifeLineBackgroundColor white
+skinparam SequenceLifeLineBorderColor black
+
+skinparam ArrowColor black
+skinparam ArrowFontColor black
+
+participant ":CustomerController" as controller
+participant ":CustomerRepository" as repository
+
+participant ":Customer" as customer
+
+[o-> controller : EnterCustomerDetails(navn, telefonnummer)
+activate controller
+
+activate repository
+controller -> repository : FindByPhone(telefonnummer) : Customer[*]
+repository --> controller : customerList
+deactivate repository
+
+-> controller : ConfirmRegistration()
+
+controller -> repository : CreateCustomer(navn, telefonnummer)
+
+activate repository
+repository --> customer ** : customer = Customer(navn, telefonnummer)
+
+deactivate repository
+
+deactivate controller
+
+
+@enduml

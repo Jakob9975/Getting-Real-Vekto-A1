@@ -1,0 +1,101 @@
+@startuml
+
+hide stereotypes
+hide circle
+hide empty members
+
+skinparam classAttributeIconSize 0
+skinparam ClassBackgroundColor white
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam roundCorner 0
+skinparam linetype ortho
+
+package "UI" as ui {
+    class "Menu" as menu {
+        - runProgram : bool
+        + Menu()
+        + ShowMenu() : void
+        + SelectOption(input : ConsoleKeyInfo) : bool
+    }
+}
+
+package "Application" as application {
+    class GuestController {
+        + AddNewGuest() : void
+        + AssignEmployeeToGuest() : EmployeeRep
+        + GetGuests() : Guest[]
+        + InitializeGuests() : Guest[]
+        + SaveGuestList(guestList : Guest[]) : void
+    }
+
+    class "GuestRepository" as guestRepo {
+        + GuestList : Guest[]
+        - listSize : int
+        + GuestRepository()
+        + AddGuest(guest : Guest) : void
+        + GetGuests() : Guest[]
+    }
+
+    class EmployeeController {
+        GetEmployees() : EmployeeRep[]
+    }
+
+    class "EmployeeRepository" as employeeRepo {
+        + EmployeeList : EmployeeRep[]
+    }
+}
+
+package "Domain" as domain {
+    class "Guest" as guest {
+        + Name : string
+        + CompanyName : string
+        + Date : DateOnly
+        + ArrivalTime : TimeOnly
+        + AssignedEmployee : EmployeeRep
+        + Guest(name : string, companyName : string, date : DateOnly, arrivalTime : TimeOnly, employee : EmployeeRep)
+        + MakeTitle() : string
+    }
+
+    class "EmployeeRep" as ER {
+        + Name : string
+        + EmployeeRep(name : string)
+    }
+}
+
+package "Technical Services" as techServices {
+    class "DataHandler" as dataHandler {
+        + DataFileName : string
+        + DataHandler(dataFileName : string)
+        + HasSavedGuests() : boolean
+        + SaveGuestList(guestList : Guest[]) : void
+        + LoadGuests() : Guest[]
+    }
+}
+
+' Placering
+ER -[hidden]right-> guest
+dataHandler -[hidden]left-> menu
+
+' UI -> Application
+menu --> "1" GuestController
+menu --> "1" EmployeeController
+
+' Application -> Repositories
+GuestController --> "1" guestRepo
+EmployeeController --> "1" employeeRepo
+
+' Application -> Technical Services
+GuestController --> "1" dataHandler
+
+' Repositories -> Domain
+guestRepo --> "0..*" guest
+employeeRepo --> "0..*" ER
+
+' Domain associations
+guest "0..*" --> "1" ER
+
+' Technical Services dependencies
+dataHandler ..> guest
+
+@enduml

@@ -1,0 +1,41 @@
+
+@startuml
+
+left to right direction
+
+hide stereotypes
+hide circle
+hide empty members
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam roundCorner 0
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+skinparam class {
+    BackgroundColor white
+    BorderColor black
+    FontColor black
+    RoundCorner 0
+}
+
+skinparam ArrowColor black
+package "UI" as UI {
+}
+
+package "Application" as Application {
+    class "CustomerController" as CustomerController
+    class "CustomerRepository" as CustomerRepository
+}
+
+package "Domain" as Domain {
+    class "Customer" as customer
+}
+
+UI --> CustomerController
+CustomerController --> CustomerRepository
+CustomerRepository ..> customer
+
+@enduml
