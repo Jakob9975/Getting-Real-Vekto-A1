@@ -1,0 +1,8 @@
+﻿namespace VektoAppConsole.Domain
+{
+    public class Customer(string name, string phoneNumber)
+    {
+        public string Name { get; } = name;
+        public string PhoneNumber { get; } = phoneNumber;
+    }
+}
