@@ -4,5 +4,10 @@
     {
         public string Name { get; } = name;
         public string PhoneNumber { get; } = phoneNumber;
+
+        public override string ToString()
+        {
+            return $"{Name};{PhoneNumber}";
+        }
     }
 }

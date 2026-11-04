@@ -5,8 +5,19 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WPFVekto"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="MainWindow" Height="400" Width="600">
     <Grid>
+
+        <Label Content="Navn" HorizontalAlignment="Left" Margin="37,14,0,0" VerticalAlignment="Top"/>
+        <TextBox Name="nameTxtBox" HorizontalAlignment="Left" Margin="37,40,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120" TextChanged="nameTxtBox_TextChanged"/>
+
+        <Label Content="Telefonnummer" HorizontalAlignment="Left" Margin="37,63,0,0" VerticalAlignment="Top"/>
+        <TextBox Name="phoneTxtBox" HorizontalAlignment="Left" Margin="37,89,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120" TextChanged="phoneTxtBox_TextChanged"/>
+
+        <Button Name="saveBtn" Content="Gem kunde" HorizontalAlignment="Left" Margin="37,130,0,0" VerticalAlignment="Top" Width="120" Click="saveBtn_Click"/>
+
+        <Label Name="statusFieldPhone"  Content="" HorizontalAlignment="Left" Margin="162,85,0,0" VerticalAlignment="Top" RenderTransformOrigin="-0.109,-1.545" Width="408"/>
+        <Label Name="statusField"  Content="" HorizontalAlignment="Left" Margin="37,166,0,0" VerticalAlignment="Top" RenderTransformOrigin="-0.109,-1.545" Width="408"/>
 
     </Grid>
 </Window>
