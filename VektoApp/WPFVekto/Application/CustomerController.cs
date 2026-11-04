@@ -16,13 +16,13 @@ namespace VektoAppConsole.Application
 
         public bool IsUsedPhoneNumber(string phoneNumber)
         {
-            phoneNumber.Replace(" ", "");
+            phoneNumber = phoneNumber.Replace(" ", "");
             return customerRepo.IsUsedPhoneNumber(phoneNumber);
         }
 
         public bool IsValidPhoneNumber(string phoneNumber)
         {
-            phoneNumber.Replace(" ", "");
+            phoneNumber = phoneNumber.Replace(" ", "");
 
             if (phoneNumber.Length == 8 && int.TryParse(phoneNumber, out int phoneNumberInt))
             {
