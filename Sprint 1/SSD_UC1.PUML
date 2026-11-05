@@ -1,6 +1,4 @@
-
 @startuml
-
 hide footbox
 skinparam backgroundColor white
 skinparam ActorStyle stickman
@@ -15,12 +13,11 @@ actor "Værkstedsmedarbejder" as VM
 participant ": System" as Sys
 
 VM -> Sys: startKunderegistrering()
-Sys -->> VM: anmodOmKundeoplysninger()
+Sys -->> VM: visKunderegistrering()
 
 VM -> Sys: indtastKundeoplysninger(navn, telefonnummer)
-Sys -->> VM: visOplysningerTilBekræftelse()
 
-VM -> Sys: bekræftRegistrering()
+VM -> Sys: gemKunde()
 Sys -->> VM: kundeRegistreret()
 
 @enduml

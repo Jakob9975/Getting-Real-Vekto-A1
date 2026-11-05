@@ -9,20 +9,28 @@ namespace VektoAppConsole.Application
     {
         private CustomerRepository customerRepo = new CustomerRepository();
 
-        public void EnterCustomerDetails(string name, string phoneNumber)
+        public bool EnterCustomerDetails(string name, string phoneNumber)
         {
-            customerRepo.CreateCustomer(name, phoneNumber);
+            phoneNumber = NormalizePhoneNumber(phoneNumber);
+
+            if (AllowSaving(name, phoneNumber))
+            {
+                customerRepo.CreateCustomer(name, phoneNumber);
+                return true;
+            }
+
+            return false;
         }
 
         public bool IsUsedPhoneNumber(string phoneNumber)
         {
-            phoneNumber = phoneNumber.Replace(" ", "");
+            phoneNumber = NormalizePhoneNumber(phoneNumber);
             return customerRepo.IsUsedPhoneNumber(phoneNumber);
         }
 
         public bool IsValidPhoneNumber(string phoneNumber)
         {
-            phoneNumber = phoneNumber.Replace(" ", "");
+            phoneNumber = NormalizePhoneNumber(phoneNumber);
 
             if (phoneNumber.Length == 8 && int.TryParse(phoneNumber, out int phoneNumberInt))
             {
@@ -31,6 +39,39 @@ namespace VektoAppConsole.Application
 
             return false;
         }
+
+        public bool AllowSaving(string name, string phoneNumber)
+        {
+            phoneNumber = NormalizePhoneNumber(phoneNumber);
+
+            if (name != "" 
+                && phoneNumber != "" 
+                && IsValidPhoneNumber(phoneNumber) 
+                && !IsUsedPhoneNumber(phoneNumber))
+            {
+                return true;
+            }
+            else
+            {
+                return false;
+            }
+        }
+
+        private string NormalizePhoneNumber(string phoneNumber)
+        {
+            string normalized = "";
+
+            foreach (char ch in phoneNumber)
+            {
+                if (ch >= '0' && ch <= '9')
+                {
+                    normalized += ch;
+                }
+            }
+
+            return normalized;
+        }
+
 
     }
 }

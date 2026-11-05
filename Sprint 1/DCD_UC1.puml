@@ -1,7 +1,6 @@
 
 @startuml
 
-left to right direction
 
 hide stereotypes
 hide circle
@@ -25,27 +24,30 @@ skinparam ArrowColor black
 
 package Application {
     class CustomerController {
-        - pendingName : String
-        - pendingPhoneNumber : String
+        - customerRepo : CustomerRepository
         ---
-        + EnterCustomerDetails(navn : String, telefonnummer : String)
-        + ConfirmRegistration()
+        + EnterCustomerDetails(name : string, phoneNumber : string) : void
+        + IsUsedPhoneNumber(phoneNumber : string) : bool
+        + IsValidPhoneNumber(phoneNumber : string) : bool
     }
 
     class CustomerRepository {
-        - customerList : Customer[0..*]
+        - customerList : List<Customer>
         ---
-        + CreateCustomer(navn : String, telefonnummer : String) : Customer
-        + FindByPhone(telefonnummer : String) : Customer[*]
+        + CustomerRepository()
+        + CreateCustomer(name : string, phoneNumber : string) : void
+        + IsUsedPhoneNumber(phoneNumber : string) : bool
+        + FindByPhoneNumber(phoneNumber : string) : List<Customer>?
     }
 }
 
 package Domain {
     class Customer {
-        + Navn : String {readOnly}
-        + Telefonnummer : String {readOnly}
+        + Name : string {readOnly}
+        + PhoneNumber : string {readOnly}
         ---
-        + Customer(navn : String, telefonnummer : String)
+        + Customer(name : string, phoneNumber : string)
+        + ToString() : string
     }
 }
 
