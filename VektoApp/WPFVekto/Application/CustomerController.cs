@@ -40,29 +40,17 @@ namespace VektoAppConsole.Application
         {
             phoneNumber = NormalizePhoneNumber(phoneNumber);
 
-            if (phoneNumber.All(Char.IsDigit)
-                && phoneNumber.Length == 8 
-                && int.TryParse(phoneNumber, out int phoneNumberInt))
-            {
-                return true;
-            }
-
-            return false;
+            return (phoneNumber.All(Char.IsDigit)
+                && phoneNumber.Length == 8
+                && int.TryParse(phoneNumber, out int _));
         }
 
         public bool AllowSaving(string name, string phoneNumber)
         {
-            if (name != "" 
-                && phoneNumber != "" 
-                && IsValidPhoneNumber(phoneNumber) 
-                && !IsUsedPhoneNumber(phoneNumber))
-            {
-                return true;
-            }
-            else
-            {
-                return false;
-            }
+            return (name != ""
+                && phoneNumber != ""
+                && IsValidPhoneNumber(phoneNumber)
+                && !IsUsedPhoneNumber(phoneNumber));
         }
 
         private string NormalizePhoneNumber(string phoneNumber)
