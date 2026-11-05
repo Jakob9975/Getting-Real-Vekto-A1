@@ -25,14 +25,24 @@ namespace VektoAppConsole.Application
         public bool IsUsedPhoneNumber(string phoneNumber)
         {
             phoneNumber = NormalizePhoneNumber(phoneNumber);
-            return customerRepo.IsUsedPhoneNumber(phoneNumber);
+
+            if (customerRepo.CustomerList.Count == 0) return false;
+
+            foreach (Customer customer in customerRepo.CustomerList)
+            {
+                if (customer.PhoneNumber == phoneNumber) return true;
+            }
+
+            return false;
         }
 
         public bool IsValidPhoneNumber(string phoneNumber)
         {
             phoneNumber = NormalizePhoneNumber(phoneNumber);
 
-            if (phoneNumber.Length == 8 && int.TryParse(phoneNumber, out int phoneNumberInt))
+            if (phoneNumber.All(Char.IsDigit)
+                && phoneNumber.Length == 8 
+                && int.TryParse(phoneNumber, out int phoneNumberInt))
             {
                 return true;
             }
@@ -42,8 +52,6 @@ namespace VektoAppConsole.Application
 
         public bool AllowSaving(string name, string phoneNumber)
         {
-            phoneNumber = NormalizePhoneNumber(phoneNumber);
-
             if (name != "" 
                 && phoneNumber != "" 
                 && IsValidPhoneNumber(phoneNumber) 
@@ -58,18 +66,8 @@ namespace VektoAppConsole.Application
         }
 
         private string NormalizePhoneNumber(string phoneNumber)
-        {
-            string normalized = "";
-
-            foreach (char ch in phoneNumber)
-            {
-                if (ch >= '0' && ch <= '9')
-                {
-                    normalized += ch;
-                }
-            }
-
-            return normalized;
+        {            
+            return phoneNumber.Replace(" ", "");
         }
 
 
