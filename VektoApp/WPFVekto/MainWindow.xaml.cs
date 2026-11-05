@@ -47,11 +47,14 @@ namespace WPFVekto
 
         private void phoneTxtBox_TextChanged(object sender, TextChangedEventArgs e)
         {
-            TextBox textBox = (TextBox)sender;
-
-            if (controller.IsUsedPhoneNumber(textBox.Text))
+            if (controller.IsUsedPhoneNumber(phoneTxtBox.Text))
             {
                 statusFieldPhone.Content = "Telefonnummer er allrede i brug.";
+                RefreshButtonState();
+            }
+            else if (!controller.IsValidPhoneNumber(phoneTxtBox.Text) && phoneTxtBox.Text.Replace(" ","").Count() > 8)
+            {
+                statusFieldPhone.Content = "Du er fucking dum, Ptr";
                 RefreshButtonState();
             }
             else
@@ -59,6 +62,7 @@ namespace WPFVekto
                 statusFieldPhone.Content = "";
                 RefreshButtonState();
             }
+
 
 
         }
