@@ -1,7 +1,6 @@
 
 @startuml
 
-
 hide stereotypes
 hide circle
 hide empty members
@@ -26,17 +25,19 @@ package Application {
     class CustomerController {
         - customerRepo : CustomerRepository
         ---
-        + EnterCustomerDetails(name : string, phoneNumber : string) : void
-        + IsUsedPhoneNumber(phoneNumber : string) : bool
+        + EnterCustomerDetails(name : string, phoneNumber : string) : bool
+        + IsPhoneNumberAvailable(phoneNumber : string) : bool
         + IsValidPhoneNumber(phoneNumber : string) : bool
+        + AllowSaving(name : string, phoneNumber : string) : bool
+        - NormalizePhoneNumber(phoneNumber : string) : string
     }
 
     class CustomerRepository {
-        - customerList : List<Customer>
+        + CustomerList : List<Customer> {readOnly}
         ---
         + CustomerRepository()
+        + PhoneNumberExists(phoneNumber : string) : bool
         + CreateCustomer(name : string, phoneNumber : string) : void
-        + IsUsedPhoneNumber(phoneNumber : string) : bool
         + FindByPhoneNumber(phoneNumber : string) : List<Customer>?
     }
 }

@@ -1,3 +1,4 @@
+
 @startuml
 hide footbox
 skinparam backgroundColor white
@@ -8,16 +9,20 @@ skinparam ParticipantFontColor black
 skinparam ArrowColor black
 skinparam ArrowFontColor black
 skinparam GroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
 
 actor "Værkstedsmedarbejder" as VM
 participant ": System" as Sys
 
-VM -> Sys: startKunderegistrering()
-Sys -->> VM: visKunderegistrering()
+note over VM, Sys
+Kunderegistreringsvinduet er åbent
+end note
 
 VM -> Sys: indtastKundeoplysninger(navn, telefonnummer)
+Sys -->> VM: aktiverGemKnap()
 
 VM -> Sys: gemKunde()
-Sys -->> VM: kundeRegistreret()
+Sys -->> VM: visBekræftelse("Gemt!")
 
 @enduml
