@@ -22,18 +22,11 @@ namespace VektoAppConsole.Application
             return false;
         }
 
-        public bool IsUsedPhoneNumber(string phoneNumber)
+        public bool IsPhoneNumberAvailable(string phoneNumber)
         {
             phoneNumber = NormalizePhoneNumber(phoneNumber);
 
-            if (customerRepo.CustomerList.Count == 0) return false;
-
-            foreach (Customer customer in customerRepo.CustomerList)
-            {
-                if (customer.PhoneNumber == phoneNumber) return true;
-            }
-
-            return false;
+            return !customerRepo.PhoneNumberExists(phoneNumber);
         }
 
         public bool IsValidPhoneNumber(string phoneNumber)
@@ -50,7 +43,7 @@ namespace VektoAppConsole.Application
             return (name != ""
                 && phoneNumber != ""
                 && IsValidPhoneNumber(phoneNumber)
-                && !IsUsedPhoneNumber(phoneNumber));
+                && !IsPhoneNumberAvailable(phoneNumber));
         }
 
         private string NormalizePhoneNumber(string phoneNumber)

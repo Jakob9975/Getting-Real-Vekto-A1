@@ -47,14 +47,14 @@ namespace WPFVekto
 
         private void phoneTxtBox_TextChanged(object sender, TextChangedEventArgs e)
         {
-            if (controller.IsUsedPhoneNumber(phoneTxtBox.Text))
+            if (!controller.IsPhoneNumberAvailable(phoneTxtBox.Text))
             {
                 statusFieldPhone.Content = "Telefonnummer er allrede i brug.";
                 RefreshButtonState();
             }
-            else if (!controller.IsValidPhoneNumber(phoneTxtBox.Text) && phoneTxtBox.Text.Replace(" ","").Count() > 8)
+            else if (!controller.IsValidPhoneNumber(phoneTxtBox.Text) && phoneTxtBox.Text.Replace(" ","").Count() >= 8)
             {
-                statusFieldPhone.Content = "Du er fucking dum, Ptr";
+                statusFieldPhone.Content = "Ugyldigt telefonnummer skriv som '12 34 56 78' eller '12345678'";
                 RefreshButtonState();
             }
             else
