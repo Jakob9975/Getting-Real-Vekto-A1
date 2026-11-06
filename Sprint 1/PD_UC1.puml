@@ -22,7 +22,9 @@ skinparam class {
 }
 
 skinparam ArrowColor black
+
 package "UI" as UI {
+    class "MainWindow" as MainWindow
 }
 
 package "Application" as Application {
@@ -31,11 +33,11 @@ package "Application" as Application {
 }
 
 package "Domain" as Domain {
-    class "Customer" as customer
+    class "Customer" as Customer
 }
 
-UI --> CustomerController
+MainWindow --> CustomerController
 CustomerController --> CustomerRepository
-CustomerRepository ..> customer
+CustomerRepository --> Customer
 
 @enduml

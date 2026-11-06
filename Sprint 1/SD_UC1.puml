@@ -1,3 +1,4 @@
+
 @startuml
 hide footbox
 
@@ -20,26 +21,19 @@ skinparam ArrowFontColor black
 participant ":CustomerController" as controller
 participant ":CustomerRepository" as repository
 
-participant ":Customer" as customer
-
 [o-> controller : EnterCustomerDetails(navn, telefonnummer)
 activate controller
 
-activate repository
-controller -> repository : FindByPhone(telefonnummer) : Customer[*]
-repository --> controller : customerList
-deactivate repository
-
--> controller : ConfirmRegistration()
-
 controller -> repository : CreateCustomer(navn, telefonnummer)
-
 activate repository
-repository --> customer ** : customer = Customer(navn, telefonnummer)
 
+create participant "customer : Customer" as customer
+repository -> customer : Customer(navn, telefonnummer)
+
+repository --> controller
 deactivate repository
 
+[o<-- controller : true
 deactivate controller
-
 
 @enduml

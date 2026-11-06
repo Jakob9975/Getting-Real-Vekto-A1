@@ -9,28 +9,48 @@ namespace VektoAppConsole.Application
     {
         private CustomerRepository customerRepo = new CustomerRepository();
 
-        public void EnterCustomerDetails(string name, string phoneNumber)
+        public bool EnterCustomerDetails(string name, string phoneNumber)
         {
-            customerRepo.CreateCustomer(name, phoneNumber);
-        }
+            phoneNumber = NormalizePhoneNumber(phoneNumber);
 
-        public bool IsUsedPhoneNumber(string phoneNumber)
-        {
-            phoneNumber = phoneNumber.Replace(" ", "");
-            return customerRepo.IsUsedPhoneNumber(phoneNumber);
-        }
-
-        public bool IsValidPhoneNumber(string phoneNumber)
-        {
-            phoneNumber = phoneNumber.Replace(" ", "");
-
-            if (phoneNumber.Length == 8 && int.TryParse(phoneNumber, out int phoneNumberInt))
+            if (AllowSaving(name, phoneNumber))
             {
+                customerRepo.CreateCustomer(name, phoneNumber);
                 return true;
             }
 
             return false;
         }
+
+        public bool IsPhoneNumberAvailable(string phoneNumber)
+        {
+            phoneNumber = NormalizePhoneNumber(phoneNumber);
+
+            return !customerRepo.PhoneNumberExists(phoneNumber);
+        }
+
+        public bool IsValidPhoneNumber(string phoneNumber)
+        {
+            phoneNumber = NormalizePhoneNumber(phoneNumber);
+
+            return (phoneNumber.All(Char.IsDigit)
+                && phoneNumber.Length == 8
+                && int.TryParse(phoneNumber, out int _));
+        }
+
+        public bool AllowSaving(string name, string phoneNumber)
+        {
+            return (name != ""
+                && phoneNumber != ""
+                && IsValidPhoneNumber(phoneNumber)
+                && !IsPhoneNumberAvailable(phoneNumber));
+        }
+
+        private string NormalizePhoneNumber(string phoneNumber)
+        {            
+            return phoneNumber.Replace(" ", "");
+        }
+
 
     }
 }

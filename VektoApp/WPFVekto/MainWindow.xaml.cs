@@ -29,35 +29,32 @@ namespace WPFVekto
 
         private void RefreshButtonState()
         {
-            if (nameTxtBox.Text != "" && phoneTxtBox.Text != "" && controller.IsValidPhoneNumber(phoneTxtBox.Text))
-            {
-                saveBtn.IsEnabled = true;
-            } else
-            {
-                saveBtn.IsEnabled = false;
-            }
-        }
-
-        
+            saveBtn.IsEnabled = controller.AllowSaving(nameTxtBox.Text, phoneTxtBox.Text);
+        }        
 
         private void saveBtn_Click(object sender, RoutedEventArgs e)
         {
-            string name = nameTxtBox.Text;
-            string phone = phoneTxtBox.Text;
-
-            controller.EnterCustomerDetails(name, phone);
-
-            statusField.Content = "Gemt!";
-            saveBtn.IsEnabled = false;
+            if (controller.EnterCustomerDetails(nameTxtBox.Text, phoneTxtBox.Text))
+            {
+                statusField.Content = "Gemt!";
+                saveBtn.IsEnabled = false;
+            } else
+            {
+                statusField.Content = "Kunden kunne ikke gemmes.";
+                saveBtn.IsEnabled = true;
+            }
         }
 
         private void phoneTxtBox_TextChanged(object sender, TextChangedEventArgs e)
         {
-            TextBox textBox = (TextBox)sender;
-
-            if (controller.IsUsedPhoneNumber(textBox.Text))
+            if (!controller.IsPhoneNumberAvailable(phoneTxtBox.Text))
             {
                 statusFieldPhone.Content = "Telefonnummer er allrede i brug.";
+                RefreshButtonState();
+            }
+            else if (!controller.IsValidPhoneNumber(phoneTxtBox.Text) && phoneTxtBox.Text.Replace(" ","").Count() >= 8)
+            {
+                statusFieldPhone.Content = "Ugyldigt telefonnummer skriv som '12 34 56 78' eller '12345678'";
                 RefreshButtonState();
             }
             else
@@ -65,6 +62,7 @@ namespace WPFVekto
                 statusFieldPhone.Content = "";
                 RefreshButtonState();
             }
+
 
 
         }
