@@ -1,0 +1,22 @@
+
+@startuml
+hide circle
+hide empty members
+skinparam backgroundColor white
+skinparam linetype ortho
+skinparam nodesep 60
+skinparam ranksep 70
+
+class Kunde {
+    navn
+    telefonnummer
+}
+
+class Cykel {
+    mærke
+    model
+}
+
+Cykel "0..*" -- "1" Kunde
+
+@enduml

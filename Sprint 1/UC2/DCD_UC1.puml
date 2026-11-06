@@ -1,0 +1,67 @@
+
+@startuml
+
+hide stereotypes
+hide circle
+hide empty members
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam roundCorner 0
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+skinparam class {
+    BackgroundColor white
+    BorderColor black
+    FontColor black
+    RoundCorner 0
+}
+
+skinparam ArrowColor black
+
+package Application {
+    class CustomerController {
+        - customerRepo : CustomerRepository
+        ---
+        + EnterCustomerDetails(name : string, phoneNumber : string) : bool
+        + IsPhoneNumberAvailable(phoneNumber : string) : bool
+        + IsValidPhoneNumber(phoneNumber : string) : bool
+        + AllowSaving(name : string, phoneNumber : string) : bool
+        - NormalizePhoneNumber(phoneNumber : string) : string
+    }
+
+    class CustomerRepository {
+        + CustomerList : List<Customer> {readOnly}
+        ---
+        + CustomerRepository()
+        + PhoneNumberExists(phoneNumber : string) : bool
+        + CreateCustomer(name : string, phoneNumber : string) : void
+        + FindByPhoneNumber(phoneNumber : string) : List<Customer>?
+    }
+}
+
+package Domain {
+    class Customer {
+        + Name : string {readOnly}
+        + PhoneNumber : string {readOnly}
+        ---
+        + Customer(name : string, phoneNumber : string)
+        + ToString() : string
+    }
+
+    class Bicycle {
+        + Make : string {readOnly}
+        + Model : string {readOnly}
+        + Customer : Customer {readOnly}
+        ---
+        + Bicycle(make : string, model : string)
+        + ToString() : string
+    }
+}
+
+CustomerController --> "1" CustomerRepository
+CustomerRepository "1" --> "0..*" Customer
+
+@enduml

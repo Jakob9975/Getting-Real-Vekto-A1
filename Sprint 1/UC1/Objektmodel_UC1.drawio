@@ -1,0 +1,19 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Side-1" id="9O8z-mvdv-inxWLZAInd">
+    <mxGraphModel dx="1414" dy="824" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="iCAwHsA99_IlR2PzVPwf-1" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Kunde" vertex="1">
+          <mxGeometry height="30" width="60" x="380" y="390" as="geometry" />
+        </mxCell>
+        <mxCell id="iCAwHsA99_IlR2PzVPwf-2" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="Ben Beson&lt;div&gt;12 34 56 78&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="350" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="iCAwHsA99_IlR2PzVPwf-3" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="&lt;div&gt;Jens Jensen&lt;/div&gt;&lt;div&gt;87 65 43 21&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="120" x="350" y="540" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
