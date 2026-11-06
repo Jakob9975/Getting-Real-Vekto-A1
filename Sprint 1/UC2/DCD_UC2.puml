@@ -38,7 +38,20 @@ package Application {
         + CustomerRepository()
         + PhoneNumberExists(phoneNumber : string) : bool
         + CreateCustomer(name : string, phoneNumber : string) : void
-        + FindByPhoneNumber(phoneNumber : string) : List<Customer>?
+        + FindByPhoneNumber(phoneNumber : string) : List<Customer>
+    }
+
+    class BicycleController {
+        - bicycleRepo : BicycleRepository
+        ---
+    }
+
+    class BicycleRepository {
+        + BicycleList : List<Bicycle> {readOnly}
+        ---
+        + BicycleRepository()
+        + AddBicycle(make : string, model : string) : void
+        + GetBicycleByCustomer(customer : Customer) : List<Bicycle>
     }
 }
 
@@ -54,14 +67,18 @@ package Domain {
     class Bicycle {
         + Make : string {readOnly}
         + Model : string {readOnly}
-        + Customer : Customer {readOnly}
+        + Owner : Customer {readOnly}
         ---
-        + Bicycle(make : string, model : string)
+        + Bicycle(make : string, model : string, owner : Customer)
         + ToString() : string
     }
 }
 
 CustomerController --> "1" CustomerRepository
 CustomerRepository "1" --> "0..*" Customer
+
+BicycleController --> "1" BicycleRepository
+BicycleRepository "1" --> "0..*" Bicycle
+Bicycle --> "1" Customer
 
 @enduml
