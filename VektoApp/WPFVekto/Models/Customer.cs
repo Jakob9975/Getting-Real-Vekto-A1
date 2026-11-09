@@ -1,4 +1,4 @@
-﻿namespace VektoAppConsole.Domain
+﻿namespace WPFVekto.Models
 {
     public class Customer(string name, string phoneNumber)
     {

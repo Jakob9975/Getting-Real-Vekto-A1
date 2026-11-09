@@ -7,6 +7,8 @@
         mc:Ignorable="d"
         Title="AddBicycleWindow" Height="450" Width="800">
     <Grid>
-        
+        <TextBox HorizontalAlignment="Left" Margin="50,50,0,0" TextWrapping="Wrap" Text="{Binding Path=Bicycle.Make,UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Top" Width="120"/>
+        <Label Content="{Binding Path=Bicycle.Make, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Margin="100,100,0,0" VerticalAlignment="Top"/>
+
     </Grid>
 </Window>

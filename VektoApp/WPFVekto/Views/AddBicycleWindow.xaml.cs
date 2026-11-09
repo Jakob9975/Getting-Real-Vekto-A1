@@ -9,6 +9,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
+using WPFVekto.ViewModels;
 
 namespace WPFVekto
 {
@@ -17,9 +18,16 @@ namespace WPFVekto
     /// </summary>
     public partial class AddBicycleWindow : Window
     {
+
+        AddBicycleViewModel mvm = new AddBicycleViewModel(new Models.CustomerRepository(), new Models.BicycleRepository());
+
         public AddBicycleWindow()
         {
             InitializeComponent();
+
+            DataContext = mvm;
         }
+
+
     }
 }

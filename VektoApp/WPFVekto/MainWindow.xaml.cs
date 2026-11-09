@@ -8,8 +8,8 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
-using VektoAppConsole.Application;
-using VektoAppConsole.Domain;
+using WPFVekto.ViewModels;
+using WPFVekto.Models;
 
 namespace WPFVekto
 {
@@ -23,7 +23,8 @@ namespace WPFVekto
         {
             controller = new CustomerController();
             InitializeComponent();
-
+            var window = new AddBicycleWindow();
+            window.Show();
             saveBtn.IsEnabled = false;
         }
 

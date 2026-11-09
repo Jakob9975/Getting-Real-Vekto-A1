@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using VektoAppConsole.Domain;
+using WPFVekto.Models;
 
-namespace VektoAppConsole.Application
+namespace WPFVekto.ViewModels
 {
     public class CustomerController
     {

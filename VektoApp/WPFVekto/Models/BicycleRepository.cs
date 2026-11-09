@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using VektoAppConsole.Domain;
-
-namespace WPFVekto.Application
+﻿namespace WPFVekto.Models
 {
     public class BicycleRepository
     {
@@ -11,19 +6,20 @@ namespace WPFVekto.Application
 
         public BicycleRepository()
         {
-
+            BicycleList = new();
         }
 
-        public void CreateBicycle(string make, string model, Customer owner)
+        public void CreateBicycle(Bicycle bicycle)
         {
-            BicycleList.Add(new Bicycle(make, model, owner));
+            BicycleList.Add(bicycle);
         }
 
         public List<Bicycle> GetBicyclesByCustomer(Customer customer)
         {
-            if (Bicycle.owner == 0) return null;
 
-            List<Bicyle> matchingOwner = new Bicycle();
+            if (BicycleList.Count == 0) return null;
+
+            List<Bicycle> matchingOwner = new();
 
             foreach (Bicycle bicycle in BicycleList)
             {
@@ -35,7 +31,5 @@ namespace WPFVekto.Application
             }
             return matchingOwner;
         }
-
-        
     }
 }

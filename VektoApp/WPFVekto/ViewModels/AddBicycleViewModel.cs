@@ -1,19 +1,14 @@
-﻿
-
-using System.Xml.Linq;
-using VektoAppConsole.Application;
-using VektoAppConsole.Domain;
+﻿using WPFVekto.Models;
 
 namespace WPFVekto.ViewModels
 {
-    public class AddBicycleViewModel(CustomerRepository customerRepo, BicycleRepository bicycleRepository)
+    public class AddBicycleViewModel(CustomerRepository customerRepo, BicycleRepository BicycleRepository)
     {
         private CustomerRepository customerRepo = customerRepo;
-        private BicycleRepository bicyleRepo = bicycleRepository;
+        private BicycleRepository BicycleRepo = BicycleRepository;
+       
+        public Bicycle Bicycle { get; set; } = new();
 
-        public string Make { get; set; }
-        public string Model { get; set; }
-        public Customer Owner { get; set; }
         public bool CanSave { get; }
 
         public List<Customer> GetCustomerList()
@@ -23,16 +18,16 @@ namespace WPFVekto.ViewModels
 
         public bool AllowSaving()
         {
-            return (!string.IsNullOrWhiteSpace(Make)
-                && !string.IsNullOrWhiteSpace(Model)
-                && Owner != null);
+            return (!string.IsNullOrWhiteSpace(Bicycle.Make)
+                && !string.IsNullOrWhiteSpace(Bicycle.Model)
+                && Bicycle.Owner != null);
         }
 
         public void Save()
         {
             if (CanSave)
             {
-                bicyleRepo.CreateBicyle(Make, Model, Owner);
+                BicycleRepo.CreateBicycle(Bicycle);
             }
         }
 

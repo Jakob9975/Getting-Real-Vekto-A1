@@ -1,5 +1,4 @@
-﻿using VektoAppConsole.Domain;
-namespace VektoAppConsole.Application
+﻿namespace WPFVekto.Models
 {
     public class CustomerRepository
     {
