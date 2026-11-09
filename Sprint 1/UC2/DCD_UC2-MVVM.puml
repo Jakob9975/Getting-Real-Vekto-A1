@@ -1,0 +1,113 @@
+
+@startuml
+
+hide stereotypes
+hide circle
+hide empty members
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam roundCorner 0
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+skinparam class {
+    BackgroundColor white
+    BorderColor black
+    FontColor black
+    RoundCorner 0
+}
+
+skinparam ArrowColor black
+
+package View {
+
+    class AddCustomerView {
+
+    }
+
+    class AddBicycleView {
+
+    }
+}
+
+package ViewModel {
+
+    class AddCustomerViewModel {
+        - customerRepo : CustomerRepository
+        + Name : string
+        + PhoneNumber : string
+        + CanSave : boolean {readOnly}
+        ---
+        AddCustomerViewModel(customerRepo : CustomerRepository)
+        + IsPhoneNumberAvailable() : boolean
+        + IsValidPhoneNumber() : boolean
+        + AllowSaving() : boolean
+        - NormalizePhoneNumber() : string
+    }
+
+    class AddBicycleViewModel {
+        - customerRepo : CustomerRepository
+        - bicycleRepo : BicycleRepository
+        + Make : string
+        + Model : string
+        + Owner : Customer
+        ---
+        AddBicycleViewModel(customerRepo : CustomerRepository, bicycleRepo : BicycleRepository)
+        GetCustomerList() : List<Customer>
+        + AllowSaving() : boolean
+    }
+
+    
+}
+
+package Model {
+
+    class CustomerRepository {
+        + CustomerList : List<Customer> {readOnly}
+        ---
+        + CustomerRepository()
+        + PhoneNumberExists(phoneNumber : string) : boolean
+        + CreateCustomer(name : string, phoneNumber : string) : void
+        + FindByPhoneNumber(phoneNumber : string) : List<Customer>
+    }
+
+    class BicycleRepository {
+        + BicycleList : List<Bicycle> {readOnly}
+        ---
+        + BicycleRepository()
+        + CreateBicycle(make : string, model : string, owner : Customer) : void
+        + GetBicycleByCustomer(customer : Customer) : List<Bicycle>
+    }
+
+    class Customer {
+        + Name : string {readOnly}
+        + PhoneNumber : string {readOnly}
+        ---
+        + Customer(name : string, phoneNumber : string)
+        + ToString() : string
+    }
+
+    class Bicycle {
+        + Make : string {readOnly}
+        + Model : string {readOnly}
+        + Owner : Customer {readOnly}
+        ---
+        + Bicycle(make : string, model : string, owner : Customer)
+        + ToString() : string
+    }
+}
+
+AddCustomerView --> AddCustomerViewModel
+AddBicycleView --> AddBicycleViewModel
+
+AddCustomerViewModel --> "1" CustomerRepository
+AddBicycleViewModel --> "1" CustomerRepository
+CustomerRepository "1" --> "0..*" Customer
+
+AddBicycleViewModel --> "1" BicycleRepository
+BicycleRepository "1" --> "0..*" Bicycle
+Bicycle --> "1" Customer
+
+@enduml

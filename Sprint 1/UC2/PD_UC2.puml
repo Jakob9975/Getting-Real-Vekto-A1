@@ -1,0 +1,43 @@
+
+@startuml
+
+left to right direction
+
+hide stereotypes
+hide circle
+hide empty members
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam roundCorner 0
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+skinparam class {
+    BackgroundColor white
+    BorderColor black
+    FontColor black
+    RoundCorner 0
+}
+
+skinparam ArrowColor black
+
+package "View" as UI {
+    class "AddBicycleView" as MainWindow
+}
+
+package "ViewModel" as Application {
+    class "AddBicycleViewModel" as AddBicycleViewModel
+    class "BicycleRepository" as BicycleRepository
+}
+
+package "Model" as Domain {
+    class "Bicycle" as Bicycle
+}
+
+MainWindow --> AddBicycleViewModel
+AddBicycleViewModel --> BicycleRepository
+BicycleRepository --> Bicycle
+
+@enduml

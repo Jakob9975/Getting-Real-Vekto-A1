@@ -1,0 +1,39 @@
+
+@startuml
+hide footbox
+
+skinparam backgroundColor white
+skinparam ActorStyle stickman
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam ActorFontColor black
+
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ParticipantFontColor black
+
+skinparam SequenceLifeLineBackgroundColor white
+skinparam SequenceLifeLineBorderColor black
+
+skinparam ArrowColor black
+skinparam ArrowFontColor black
+
+participant ":AddBicycleViewModel" as controller
+participant ":BicycleRepository" as repository
+
+[o-> controller : SaveBicycle
+activate controller
+
+controller -> repository : CreateBicycle(make, model, owner)
+activate repository
+
+create participant "bicycle : Bicycle" as bicycle
+repository -> bicycle : Bicycle(make, model, owner)
+
+repository --> controller
+deactivate repository
+
+[o<-- controller : true
+deactivate controller
+
+@enduml
