@@ -19,61 +19,18 @@ namespace WPFVekto.Views
     /// </summary>
     public partial class AddCustomerWindow : Window
     {
-        AddCustomerViewModel mvm;
         private AddCustomerViewModel viewModel;
 
         public AddCustomerWindow(CustomerRepository customerRepository)
         {
             InitializeComponent();
-            mvm = new AddCustomerViewModel(customerRepository);
-            DataContext = mvm;
-            saveBtn.IsEnabled = false;
-        }
-
-        private void RefreshButtonState()
-        {
-            saveBtn.IsEnabled = viewModel.AllowSaving(nameTxtBox.Text, phoneTxtBox.Text);
+            viewModel = new AddCustomerViewModel(customerRepository);
+            DataContext = viewModel;
         }
 
         private void saveBtn_Click(object sender, RoutedEventArgs e)
         {
-            if (viewModel.EnterCustomerDetails(nameTxtBox.Text, phoneTxtBox.Text))
-            {
-                statusField.Content = "Gemt!";
-                saveBtn.IsEnabled = false;
-            }
-            else
-            {
-                statusField.Content = "Kunden kunne ikke gemmes.";
-                saveBtn.IsEnabled = true;
-            }
-        }
-
-        private void phoneTxtBox_TextChanged(object sender, TextChangedEventArgs e)
-        {
-            if (!viewModel.IsPhoneNumberAvailable(phoneTxtBox.Text))
-            {
-                statusFieldPhone.Content = "Telefonnummer er allrede i brug.";
-                RefreshButtonState();
-            }
-            else if (!viewModel.IsValidPhoneNumber(phoneTxtBox.Text) && phoneTxtBox.Text.Replace(" ", "").Count() >= 8)
-            {
-                statusFieldPhone.Content = "Ugyldigt telefonnummer skriv som '12 34 56 78' eller '12345678'";
-                RefreshButtonState();
-            }
-            else
-            {
-                statusFieldPhone.Content = "";
-                RefreshButtonState();
-            }
-
-
-
-        }
-
-        private void nameTxtBox_TextChanged(object sender, TextChangedEventArgs e)
-        {
-            RefreshButtonState();
+            viewModel.EnterCustomerDetails(viewModel.TextBoxName, viewModel.TextBoxPhone);
         }
     }
 }
