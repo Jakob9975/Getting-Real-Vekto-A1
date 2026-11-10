@@ -28,7 +28,7 @@
             return false;
         }
 
-        public List<Customer>? FindByPhoneNumber(string phoneNumber)
+        public List<Customer> FindByPhoneNumber(string phoneNumber)
         {
             if (CustomerList.Count == 0)
             {

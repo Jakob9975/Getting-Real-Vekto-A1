@@ -5,9 +5,9 @@ using WPFVekto.Models;
 
 namespace WPFVekto.ViewModels
 {
-    public class CustomerController
+    public class AddCustomerViewModel(CustomerRepository customerRepo)
     {
-        private CustomerRepository customerRepo = new CustomerRepository();
+        private CustomerRepository customerRepo = customerRepo;
 
         public bool EnterCustomerDetails(string name, string phoneNumber)
         {

@@ -1,4 +1,6 @@
-﻿using System.Text;
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -6,40 +8,41 @@ using System.Windows.Documents;
 using System.Windows.Input;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
 using System.Windows.Shapes;
-using WPFVekto.ViewModels;
 using WPFVekto.Models;
+using WPFVekto.ViewModels;
 
-namespace WPFVekto
+namespace WPFVekto.Views
 {
     /// <summary>
-    /// Interaction logic for MainWindow.xaml
+    /// Interaction logic for AddCustomerWindow.xaml
     /// </summary>
-    public partial class MainWindow : Window
+    public partial class AddCustomerWindow : Window
     {
-        private CustomerController controller;
-        public MainWindow()
+        AddCustomerViewModel mvm;
+        private AddCustomerViewModel viewModel;
+
+        public AddCustomerWindow(CustomerRepository customerRepository)
         {
-            controller = new CustomerController();
             InitializeComponent();
-            var window = new AddBicycleWindow();
-            window.Show();
+            mvm = new AddCustomerViewModel(customerRepository);
+            DataContext = mvm;
             saveBtn.IsEnabled = false;
         }
 
         private void RefreshButtonState()
         {
-            saveBtn.IsEnabled = controller.AllowSaving(nameTxtBox.Text, phoneTxtBox.Text);
-        }        
+            saveBtn.IsEnabled = viewModel.AllowSaving(nameTxtBox.Text, phoneTxtBox.Text);
+        }
 
         private void saveBtn_Click(object sender, RoutedEventArgs e)
         {
-            if (controller.EnterCustomerDetails(nameTxtBox.Text, phoneTxtBox.Text))
+            if (viewModel.EnterCustomerDetails(nameTxtBox.Text, phoneTxtBox.Text))
             {
                 statusField.Content = "Gemt!";
                 saveBtn.IsEnabled = false;
-            } else
+            }
+            else
             {
                 statusField.Content = "Kunden kunne ikke gemmes.";
                 saveBtn.IsEnabled = true;
@@ -48,12 +51,12 @@ namespace WPFVekto
 
         private void phoneTxtBox_TextChanged(object sender, TextChangedEventArgs e)
         {
-            if (!controller.IsPhoneNumberAvailable(phoneTxtBox.Text))
+            if (!viewModel.IsPhoneNumberAvailable(phoneTxtBox.Text))
             {
                 statusFieldPhone.Content = "Telefonnummer er allrede i brug.";
                 RefreshButtonState();
             }
-            else if (!controller.IsValidPhoneNumber(phoneTxtBox.Text) && phoneTxtBox.Text.Replace(" ","").Count() >= 8)
+            else if (!viewModel.IsValidPhoneNumber(phoneTxtBox.Text) && phoneTxtBox.Text.Replace(" ", "").Count() >= 8)
             {
                 statusFieldPhone.Content = "Ugyldigt telefonnummer skriv som '12 34 56 78' eller '12345678'";
                 RefreshButtonState();
