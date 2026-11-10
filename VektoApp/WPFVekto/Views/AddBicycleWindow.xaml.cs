@@ -29,6 +29,9 @@ namespace WPFVekto
             DataContext = mvm;
         }
 
+        private void saveBtn_Click(object sender, RoutedEventArgs e)
+        {
 
+        }
     }
 }
