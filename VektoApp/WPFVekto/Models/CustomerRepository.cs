@@ -7,7 +7,6 @@
         public CustomerRepository()
         {
             CustomerList = new List<Customer>();
-            CreateCustomer("Ben", "12 34 56 78");
         }
 
         public void CreateCustomer(string name, string phoneNumber)

@@ -1,8 +1,10 @@
-﻿namespace WPFVekto.Models
+﻿using System.Collections.ObjectModel;
+
+namespace WPFVekto.Models
 {
     public class BicycleRepository
     {
-        public List<Bicycle> BicycleList { get; }
+        public ObservableCollection<Bicycle> BicycleList { get; }
 
         public BicycleRepository()
         {
@@ -14,12 +16,12 @@
             BicycleList.Add(bicycle);
         }
 
-        public List<Bicycle> GetBicyclesByCustomer(Customer customer)
+        public ObservableCollection<Bicycle> GetBicyclesByCustomer(Customer customer)
         {
 
             if (BicycleList.Count == 0) return null;
 
-            List<Bicycle> matchingOwner = new();
+            ObservableCollection<Bicycle> matchingOwner = new();
 
             foreach (Bicycle bicycle in BicycleList)
             {

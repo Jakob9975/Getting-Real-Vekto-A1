@@ -5,11 +5,89 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WPFVekto"
         mc:Ignorable="d"
-        Title="MainWindow" Height="400" Width="600">
-    <Grid>
+        Title="MainWindow" Height="600" Width="1000"
+        Background="#FFFCF1DA" FontFamily="Segoe UI" FontSize="14" Foreground="#FF1F1F1F">
 
-        <Button Name="addCustomerBtn" Content="Opret kunde" HorizontalAlignment="Left" Margin="10,10,0,0" VerticalAlignment="Top" Width="120" Click="addCustomerBtn_Click"/>
-        <Button Name="addBicycleBtn" Content="Opret cykel" HorizontalAlignment="Left" Margin="10,35,0,0" VerticalAlignment="Top" Width="120" Click="addBicycleBtn_Click"/>
-        
+    <Window.Resources>
+        <!-- Outlined buttons like "Ny reparationshendvendelse" -->
+        <Style x:Key="OutlineButton" TargetType="Button">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderBrush" Value="#FF3A3A3A"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Foreground" Value="#FF1F1F1F"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Margin" Value="10,0,0,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Cursor" Value="Hand"/>
+        </Style>
+
+        <!-- Text in every cell: padded and vertically centered -->
+        <Style x:Key="CellText" TargetType="TextBlock">
+            <Setter Property="Margin" Value="20,0,10,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Background="#FFF5EAD6" LastChildFill="False">
+            <Button x:Name="addCustomerBtn" Content="Opret kunde" Width="120" Style="{StaticResource OutlineButton}" Click="addCustomerBtn_Click"/>
+            <Button x:Name="addBicycleBtn" Content="Opret cykel" Width="120" Style="{StaticResource OutlineButton}" Click="addBicycleBtn_Click"/>
+            <Image Source="/Files/Vetko_Logo.png" Margin="10" VerticalAlignment="Center" Width="100" DockPanel.Dock="Right"/>
+        </DockPanel>
+
+        <DataGrid x:Name="customerGrid" ItemsSource="{Binding Bicycles}" Grid.Row="1"
+                  AutoGenerateColumns="False" IsReadOnly="True"
+                  Background="{x:Null}" RowBackground="#FFFCF1DA"
+                  BorderThickness="0"
+                  HeadersVisibility="Column"
+                  GridLinesVisibility="All"
+                  HorizontalGridLinesBrush="#FFEADFC8"
+                  VerticalGridLinesBrush="#FFEADFC8"
+                  RowHeight="56"
+                  ColumnHeaderHeight="44"
+                  CanUserResizeRows="False">
+
+            <!-- Column headers: bold, slightly darker band -->
+            <DataGrid.ColumnHeaderStyle>
+                <Style TargetType="DataGridColumnHeader">
+                    <Setter Property="Background" Value="#FFF5EAD6"/>
+                    <Setter Property="Foreground" Value="#FF1F1F1F"/>
+                    <Setter Property="FontWeight" Value="SemiBold"/>
+                    <Setter Property="Padding" Value="20,0,10,0"/>
+                    <Setter Property="BorderBrush" Value="#FFEADFC8"/>
+                    <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                    <Setter Property="VerticalContentAlignment" Value="Center"/>
+                </Style>
+            </DataGrid.ColumnHeaderStyle>
+
+            <!-- Cells: no blue focus border, soft beige when selected -->
+            <DataGrid.CellStyle>
+                <Style TargetType="DataGridCell">
+                    <Setter Property="BorderThickness" Value="0"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Background" Value="#FFF0E2C4"/>
+                            <Setter Property="Foreground" Value="#FF1F1F1F"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.CellStyle>
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Odre ID" Width="*" ElementStyle="{StaticResource CellText}"/>
+                <DataGridTextColumn Header="Telefon" Binding="{Binding Owner.PhoneNumber}" Width="*" ElementStyle="{StaticResource CellText}"/>
+                <DataGridTextColumn Header="Kunde" Binding="{Binding Owner.Name}" Width="*" ElementStyle="{StaticResource CellText}"/>
+                <DataGridTextColumn Header="Cykelmærke" Binding="{Binding Make}" Width="*" ElementStyle="{StaticResource CellText}"/>
+                <DataGridTextColumn Header="Cykelmodel" Binding="{Binding Model}" Width="*" ElementStyle="{StaticResource CellText}"/>
+                <DataGridTextColumn Header="Beskrivelse" Width="*" ElementStyle="{StaticResource CellText}"/>
+                <DataGridTextColumn Header="Dato" Width="*" ElementStyle="{StaticResource CellText}"/>
+                <DataGridTextColumn Header="Status" Width="*" ElementStyle="{StaticResource CellText}"/>
+            </DataGrid.Columns>
+        </DataGrid>
     </Grid>
 </Window>

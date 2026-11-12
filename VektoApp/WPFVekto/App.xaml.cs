@@ -16,15 +16,11 @@ namespace WPFVekto
         // Startup target method
         private void Application_Startup(object sender, StartupEventArgs e)
         {
-            // Global repo setup
-            CustomerRepository customerRepo = new();
-            BicycleRepository bicycleRepo = new();
-
             // Window creation
-            MainWindow wnd = new MainWindow(customerRepo, bicycleRepo);
+            MainWindow wnd = new MainWindow();
 
             // Do stuff here, e.g. to the window
-            wnd.Title = "Something else";
+            wnd.Title = "Vekto";
             // Show the window
             wnd.Show();
         }
