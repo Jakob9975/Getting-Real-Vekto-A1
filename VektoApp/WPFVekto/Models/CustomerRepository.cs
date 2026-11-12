@@ -1,5 +1,4 @@
-﻿using VektoAppConsole.Domain;
-namespace VektoAppConsole.Application
+﻿namespace WPFVekto.Models
 {
     public class CustomerRepository
     {
@@ -29,7 +28,7 @@ namespace VektoAppConsole.Application
             return false;
         }
 
-        public List<Customer>? FindByPhoneNumber(string phoneNumber)
+        public List<Customer> FindByPhoneNumber(string phoneNumber)
         {
             if (CustomerList.Count == 0)
             {
