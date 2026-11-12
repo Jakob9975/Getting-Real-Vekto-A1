@@ -23,43 +23,81 @@ skinparam ArrowColor black
 
 package View {
 
-    class AddCustomerView {
-
+    class MainWindow {
+        - mainViewModel : MainViewModel
+        ---
+        + MainWindow()
+        - addCustomerBtn_Click(sender : object, e : RoutedEventArgs) : void
+        - addBicycleBtn_Click(sender : object, e : RoutedEventArgs) : void
     }
 
-    class AddBicycleView {
+    class AddCustomerWindow {
+        - viewModel : AddCustomerViewModel
+        ---
+        + AddCustomerWindow(customerRepository : CustomerRepository)
+        - saveBtn_Click(sender : object, e : RoutedEventArgs) : void
+    }
 
+    class AddBicycleWindow {
+        - mvm : AddBicycleViewModel
+        ---
+        + AddBicycleWindow(customerRepository : CustomerRepository, bicycleRepository : BicycleRepository)
+        - saveBtn_Click(sender : object, e : RoutedEventArgs) : void
     }
 }
 
 package ViewModel {
 
+    class MainViewModel {
+        - customerRepo : CustomerRepository
+        - bicycleRepo : BicycleRepository
+        + CustomerRepo : CustomerRepository
+        + BicycleRepo : BicycleRepository
+        + Bicycles : ObservableCollection<Bicycle> {readOnly}
+        ---
+        + MainViewModel()
+        # OnPropertyChanged(propertyName : string = null) : void
+    }
+
     class AddCustomerViewModel {
         - customerRepo : CustomerRepository
-        + Name : string
-        + PhoneNumber : string
-        + CanSave : boolean {readOnly}
+        + StatusFieldContent : string
+        + StatusFieldPhoneContent : string
+        + TextBoxName : string
+        + TextBoxPhone : string
+        + CanSave : bool
         ---
-        AddCustomerViewModel(customerRepo : CustomerRepository)
-        + IsPhoneNumberAvailable() : boolean
-        + IsValidPhoneNumber() : boolean
-        + AllowSaving() : boolean
-        - NormalizePhoneNumber() : string
+        + AddCustomerViewModel(customerRepo : CustomerRepository)
+        + EnterCustomerDetails(name : string, phoneNumber : string) : bool
+        + IsPhoneNumberAvailable(phoneNumber : string) : bool
+        + IsValidPhoneNumber(phoneNumber : string) : bool
+        + AllowSaving(name : string, phoneNumber : string) : bool
+        - NormalizePhoneNumber(phoneNumber : string) : string
+        - UpdatePhoneStatus() : void
+        - RefreshCanSave() : void
+        # OnPropertyChanged(propertyName : string = null) : void
     }
 
     class AddBicycleViewModel {
         - customerRepo : CustomerRepository
         - bicycleRepo : BicycleRepository
+        - bicycle : Bicycle
+        + Customers : ObservableCollection<Customer> {readOnly}
         + Make : string
         + Model : string
         + Owner : Customer
+        + SelectedCustomer : Customer?
+        + CanSave : bool {private set}
+        + CustomerSearch : string
         ---
-        AddBicycleViewModel(customerRepo : CustomerRepository, bicycleRepo : BicycleRepository)
-        GetCustomerList() : List<Customer>
-        + AllowSaving() : boolean
+        + AddBicycleViewModel(customerRepo : CustomerRepository, bicycleRepo : BicycleRepository)
+        + AllowSaving() : bool
+        + Save() : void
+        - FilterCustomers() : void
+        # OnPropertyChanged(propertyName : string = null) : void
     }
 
-    
+    interface INotifyPropertyChanged
 }
 
 package Model {
@@ -68,17 +106,17 @@ package Model {
         + CustomerList : List<Customer> {readOnly}
         ---
         + CustomerRepository()
-        + PhoneNumberExists(phoneNumber : string) : boolean
+        + PhoneNumberExists(phoneNumber : string) : bool
         + CreateCustomer(name : string, phoneNumber : string) : void
         + FindByPhoneNumber(phoneNumber : string) : List<Customer>
     }
 
     class BicycleRepository {
-        + BicycleList : List<Bicycle> {readOnly}
+        + BicycleList : ObservableCollection<Bicycle> {readOnly}
         ---
         + BicycleRepository()
-        + CreateBicycle(make : string, model : string, owner : Customer) : void
-        + GetBicycleByCustomer(customer : Customer) : List<Bicycle>
+        + CreateBicycle(bicycle : Bicycle) : void
+        + GetBicyclesByCustomer(customer : Customer) : ObservableCollection<Bicycle>
     }
 
     class Customer {
@@ -90,24 +128,52 @@ package Model {
     }
 
     class Bicycle {
-        + Make : string {readOnly}
-        + Model : string {readOnly}
-        + Owner : Customer {readOnly}
+        + Make : string
+        + Model : string
+        + Owner : Customer
         ---
-        + Bicycle(make : string, model : string, owner : Customer)
+        + Bicycle(make : string = null, model : string = null, owner : Customer = null)
         + ToString() : string
     }
 }
 
-AddCustomerView --> AddCustomerViewModel
-AddBicycleView --> AddBicycleViewModel
+' VIEW RELATIONSHIPS
 
-AddCustomerViewModel --> "1" CustomerRepository
-AddBicycleViewModel --> "1" CustomerRepository
+MainWindow --> "1" MainViewModel
+MainWindow ..> AddCustomerWindow
+MainWindow ..> AddBicycleWindow
+
+AddCustomerWindow --> "1" AddCustomerViewModel
+AddBicycleWindow --> "1" AddBicycleViewModel
+
+' VIEWMODEL RELATIONSHIPS (longer arrows push Model further down)
+
+MainViewModel ---> "1" CustomerRepository
+MainViewModel ---> "1" BicycleRepository
+
+AddCustomerViewModel ---> "1" CustomerRepository
+
+AddBicycleViewModel ---> "1" CustomerRepository
+AddBicycleViewModel ---> "1" BicycleRepository
+AddBicycleViewModel ---> "1" Bicycle
+
+' MODEL RELATIONSHIPS
+
 CustomerRepository "1" --> "0..*" Customer
-
-AddBicycleViewModel --> "1" BicycleRepository
 BicycleRepository "1" --> "0..*" Bicycle
-Bicycle --> "1" Customer
+Bicycle --> "0..1" Customer
+
+' INTERFACE REALIZATION
+
+MainViewModel ..|> INotifyPropertyChanged
+AddCustomerViewModel ..|> INotifyPropertyChanged
+AddBicycleViewModel ..|> INotifyPropertyChanged
+
+' INVISIBLE LINKS TO FORCE VERTICAL STACKING
+
+AddCustomerWindow -[hidden]down- AddCustomerViewModel
+AddBicycleWindow -[hidden]down- AddBicycleViewModel
+INotifyPropertyChanged -[hidden]down- CustomerRepository
+INotifyPropertyChanged -[hidden]down- BicycleRepository
 
 @enduml

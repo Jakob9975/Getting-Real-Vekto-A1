@@ -1,4 +1,3 @@
-
 @startuml
 
 left to right direction
@@ -24,20 +23,53 @@ skinparam class {
 skinparam ArrowColor black
 
 package "View" as UI {
-    class "AddBicycleView" as MainWindow
+    class MainWindow
+    class AddCustomerWindow
+    class AddBicycleWindow
 }
 
 package "ViewModel" as Application {
-    class "AddBicycleViewModel" as AddBicycleViewModel
-    class "BicycleRepository" as BicycleRepository
+    class MainViewModel
+    class AddCustomerViewModel
+    class AddBicycleViewModel
+    interface INotifyPropertyChanged
 }
 
 package "Model" as Domain {
-    class "Bicycle" as Bicycle
+    class CustomerRepository
+    class BicycleRepository
+    class Customer
+    class Bicycle
 }
 
-MainWindow --> AddBicycleViewModel
+' VIEW
+
+MainWindow --> MainViewModel
+MainWindow ..> AddCustomerWindow
+MainWindow ..> AddBicycleWindow
+
+AddCustomerWindow --> AddCustomerViewModel
+AddBicycleWindow --> AddBicycleViewModel
+
+' VIEWMODEL
+
+MainViewModel --> CustomerRepository
+MainViewModel --> BicycleRepository
+
+AddCustomerViewModel --> CustomerRepository
+
+AddBicycleViewModel --> CustomerRepository
 AddBicycleViewModel --> BicycleRepository
+AddBicycleViewModel --> Bicycle
+
+MainViewModel ..|> INotifyPropertyChanged
+AddCustomerViewModel ..|> INotifyPropertyChanged
+AddBicycleViewModel ..|> INotifyPropertyChanged
+
+' MODEL
+
+CustomerRepository --> Customer
 BicycleRepository --> Bicycle
+Bicycle --> Customer
 
 @enduml

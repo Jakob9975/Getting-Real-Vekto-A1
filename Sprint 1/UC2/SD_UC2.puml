@@ -18,22 +18,71 @@ skinparam SequenceLifeLineBorderColor black
 skinparam ArrowColor black
 skinparam ArrowFontColor black
 
-participant ":AddBicycleViewModel" as controller
-participant ":BicycleRepository" as repository
+participant ":AddBicycleViewModel" as vm
+participant "bicycle : Bicycle" as bicycle
+participant ":CustomerRepository" as customerRepo
+participant ":BicycleRepository" as bicycleRepo
 
-[o-> controller : SaveBicycle
-activate controller
+[o-> vm : Make = make
+activate vm
 
-controller -> repository : CreateBicycle(make, model, owner)
-activate repository
+vm -> bicycle : Make = make
 
-create participant "bicycle : Bicycle" as bicycle
-repository -> bicycle : Bicycle(make, model, owner)
+deactivate vm
 
-repository --> controller
-deactivate repository
+[o-> vm : Model = model
+activate vm
 
-[o<-- controller : true
-deactivate controller
+vm -> bicycle : Model = model
+
+deactivate vm
+
+
+[o-> vm : CustomerSearch = searchText
+activate vm
+
+opt customerSearch != searchText
+
+    vm -> vm : FilterCustomers()
+    activate vm
+
+    vm -> customerRepo : CustomerList
+    customerRepo -->> vm : List<Customer>
+
+    note right of vm
+    Clears Customers and adds
+    customers whose name or phone
+    matches the search text.
+    end note
+
+    deactivate vm
+
+end
+
+deactivate vm
+
+
+[o-> vm : SelectedCustomer = customer
+activate vm
+
+vm -> bicycle : Owner = customer
+
+deactivate vm
+
+[o-> vm : Save()
+activate vm
+
+opt CanSave
+    vm -> bicycleRepo : CreateBicycle(bicycle)
+activate bicycleRepo
+
+note right of bicycleRepo
+Adds bicycle to BicycleList.
+end note
+
+deactivate bicycleRepo
+end
+
+deactivate vm
 
 @enduml
