@@ -12,11 +12,11 @@
         <StackPanel Width="140" Margin="0,0,20,0">
             <Label Content="Mærke"/>
             <TextBox Name="makeTxtBox"
-                     Text="{Binding Path=Bicycle.Make, UpdateSourceTrigger=PropertyChanged}"/>
+                     Text="{Binding Path=Make, UpdateSourceTrigger=PropertyChanged}"/>
 
             <Label Content="Model" Margin="0,10,0,0"/>
             <TextBox Name="modelTxtBox"
-                     Text="{Binding Path=Bicycle.Model, UpdateSourceTrigger=PropertyChanged}"/>
+                     Text="{Binding Path=Model, UpdateSourceTrigger=PropertyChanged}"/>
 
             <Button Name="saveBtn"
                     Content="Gem cykel"
@@ -34,7 +34,7 @@
             <ListBox Height="150"
                      Margin="0,5,0,0"
                      ItemsSource="{Binding Customers}"
-                     SelectedItem="{Binding SelectedCustomer}"
+                     SelectedItem="{Binding SelectedCustomer, UpdateSourceTrigger=PropertyChanged}"
                      DisplayMemberPath="Name"/>
         </StackPanel>
 
