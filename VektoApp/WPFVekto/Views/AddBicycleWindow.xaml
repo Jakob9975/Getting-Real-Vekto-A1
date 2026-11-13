@@ -6,26 +6,9 @@
         xmlns:local="clr-namespace:WPFVekto"
         mc:Ignorable="d"
         Title="AddBicycleWindow" Height="450" Width="800"
-        Background="#FFFCF1DA">
+        Background="#FFFCF1DA" FontFamily="Segoe UI" FontSize="14" Foreground="#FF1F1F1F">
         
-  <Window.Resources>
-    <Style x:Key="OutlineButton" TargetType="Button">
-    <Setter Property="Background" Value="Transparent" />
-    <Setter Property="BorderBrush" Value="#FF3A3A3A" />
-    <Setter Property="BorderThickness" Value="1" />
-    <Setter Property="Foreground" Value="#FF1F1F1F" />
-    <Setter Property="Height" Value="30" />
-    <Setter Property="Margin" Value="10,0,0,0" />
-    <Setter Property="VerticalAlignment" Value="Center" />
-    <Setter Property="Cursor" Value="Hand" />
-      <Style.Resources>
-        <Style TargetType="Border">
-          <Setter Property="CornerRadius" Value="8" />
-        </Style>
-      </Style.Resources>
 
-    </Style>
-  </Window.Resources>
   <StackPanel Orientation="Horizontal" Margin="20">
 
         <!-- Left column: bicycle info -->
