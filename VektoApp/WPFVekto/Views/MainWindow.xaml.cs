@@ -1,15 +1,5 @@
-﻿using System.Text;
-using System.Windows;
-using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
+﻿using System.Windows;
 using WPFVekto.ViewModels;
-using WPFVekto.Models;
 using WPFVekto.Views;
 
 namespace WPFVekto
@@ -19,28 +9,27 @@ namespace WPFVekto
     /// </summary>
     public partial class MainWindow : Window
     {
-        CustomerRepository customerRepo;
-        BicycleRepository bicycleRepo;
+        private MainViewModel mainViewModel;
 
-        public MainWindow(CustomerRepository customerRepository, BicycleRepository bicycleRepository)
+        public MainWindow()
         {
-            customerRepo = customerRepository;
-            bicycleRepo = bicycleRepository;
-
             InitializeComponent();
-           
+
+            mainViewModel = new MainViewModel();
+            DataContext = mainViewModel;           
         }
 
         private void addCustomerBtn_Click(object sender, RoutedEventArgs e)
         {
-            AddCustomerWindow window = new(customerRepo);
+            AddCustomerWindow window = new(mainViewModel.CustomerRepo);
             window.ShowDialog();
         }
 
         private void addBicycleBtn_Click(object sender, RoutedEventArgs e)
         {
-            AddBicycleWindow window = new(customerRepo, bicycleRepo);
+            AddBicycleWindow window = new(mainViewModel.CustomerRepo, mainViewModel.BicycleRepo);
             window.ShowDialog();
         }
+
     }
 }

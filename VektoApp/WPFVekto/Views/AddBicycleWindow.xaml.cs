@@ -31,7 +31,7 @@ namespace WPFVekto
 
         private void saveBtn_Click(object sender, RoutedEventArgs e)
         {
-
+            mvm.Save();
         }
     }
 }

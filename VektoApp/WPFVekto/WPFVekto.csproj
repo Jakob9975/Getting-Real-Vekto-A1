@@ -8,4 +8,12 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <ItemGroup>
+    <None Remove="Files\Vetko_Logo.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="Files\Vetko_Logo.png" />
+  </ItemGroup>
+
 </Project>
