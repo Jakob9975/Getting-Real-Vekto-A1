@@ -15,7 +15,7 @@
         <Label Content="Telefonnummer" HorizontalAlignment="Left" Margin="37,63,0,0" VerticalAlignment="Top"/>
         <TextBox Name="phoneTxtBox" Text="{Binding Path=TextBoxPhone, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Margin="37,89,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="120"/>
 
-        <Button Name="saveBtn" Content="Gem kunde" HorizontalAlignment="Left" Margin="37,130,0,0" VerticalAlignment="Top" Width="120" Click="saveBtn_Click" IsEnabled="{Binding Path=CanSave}" Style="{StaticResource OutlineButton}"/>
+        <Button Name="saveBtn" Content="Gem kunde" HorizontalAlignment="Left" Margin="37,130,0,0" VerticalAlignment="Top" Width="120" Click="saveBtn_Click" IsEnabled="{Binding Path=CanSave}" Style="{StaticResource OutlineButton}" IsCancel="True"/>
 
         <Label Content="{Binding Path=StatusFieldPhoneContent, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Margin="162,85,0,0" VerticalAlignment="Top" RenderTransformOrigin="-0.109,-1.545" Width="408"/>
         <Label Content="{Binding Path=StatusFieldContent, UpdateSourceTrigger=PropertyChanged}" HorizontalAlignment="Left" Margin="37,166,0,0" VerticalAlignment="Top" RenderTransformOrigin="-0.109,-1.545" Width="408"/>

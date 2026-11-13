@@ -26,7 +26,8 @@
                     Margin="0,20,0,0"
                     Click="saveBtn_Click"
                     IsEnabled="{Binding Path=CanSave}"
-                    Style="{StaticResource OutlineButton}" />
+                    Style="{StaticResource OutlineButton}" 
+                    IsCancel="True"/>
         </StackPanel>
 
         <!-- Right column: customer search -->

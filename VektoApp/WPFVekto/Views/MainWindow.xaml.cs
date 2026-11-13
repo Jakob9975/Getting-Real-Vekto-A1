@@ -11,6 +11,7 @@ namespace WPFVekto
     {
         private MainViewModel mainViewModel;
 
+
         public MainWindow()
         {
             InitializeComponent();
@@ -22,14 +23,21 @@ namespace WPFVekto
         private void addCustomerBtn_Click(object sender, RoutedEventArgs e)
         {
             AddCustomerWindow window = new(mainViewModel.CustomerRepo);
-            window.ShowDialog();
+
+            if (window.ShowDialog() == false)
+            {
+                MessageBox.Show("Kunden er gemt!", "Gemt", MessageBoxButton.OK, MessageBoxImage.None);
+            }
         }
 
         private void addBicycleBtn_Click(object sender, RoutedEventArgs e)
         {
             AddBicycleWindow window = new(mainViewModel.CustomerRepo, mainViewModel.BicycleRepo);
-            window.ShowDialog();
-        }
 
+            if (window.ShowDialog() == false)
+            {
+                MessageBox.Show("Cyklen er gemt!", "Gemt", MessageBoxButton.OK, MessageBoxImage.None);
+            }
+        }
     }
 }
