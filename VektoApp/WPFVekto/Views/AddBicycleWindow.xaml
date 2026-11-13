@@ -5,8 +5,28 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WPFVekto"
         mc:Ignorable="d"
-        Title="AddBicycleWindow" Height="450" Width="800">
-    <StackPanel Orientation="Horizontal" Margin="20">
+        Title="AddBicycleWindow" Height="450" Width="800"
+        Background="#FFFCF1DA">
+        
+  <Window.Resources>
+    <Style x:Key="OutlineButton" TargetType="Button">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderBrush" Value="#FF3A3A3A" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Foreground" Value="#FF1F1F1F" />
+    <Setter Property="Height" Value="30" />
+    <Setter Property="Margin" Value="10,0,0,0" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+      <Style.Resources>
+        <Style TargetType="Border">
+          <Setter Property="CornerRadius" Value="8" />
+        </Style>
+      </Style.Resources>
+
+    </Style>
+  </Window.Resources>
+  <StackPanel Orientation="Horizontal" Margin="20">
 
         <!-- Left column: bicycle info -->
         <StackPanel Width="140" Margin="0,0,20,0">
@@ -22,7 +42,8 @@
                     Content="Gem cykel"
                     Margin="0,20,0,0"
                     Click="saveBtn_Click"
-                    IsEnabled="{Binding Path=CanSave}"/>
+                    IsEnabled="{Binding Path=CanSave}"
+                    Style="{StaticResource OutlineButton}" />
         </StackPanel>
 
         <!-- Right column: customer search -->
