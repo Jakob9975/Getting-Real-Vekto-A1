@@ -27,7 +27,9 @@
             return false;
         }
 
-        public List<Customer> FindByPhoneNumber(string phoneNumber)
+
+
+        public List<Customer> FindCustomer(string search)
         {
             if (CustomerList.Count == 0)
             {
@@ -38,7 +40,8 @@
 
             foreach (Customer customer in CustomerList)
             {
-                if (customer.PhoneNumber == phoneNumber)
+                if (customer.Name.Contains(search, StringComparison.OrdinalIgnoreCase)
+                    || customer.PhoneNumber.Contains(search, StringComparison.OrdinalIgnoreCase))
                 {
                     matchingCustomers.Add(customer);
                 }

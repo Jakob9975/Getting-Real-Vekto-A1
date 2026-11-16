@@ -1,0 +1,47 @@
+
+@startuml
+hide footbox
+
+skinparam backgroundColor white
+skinparam ActorStyle stickman
+skinparam ActorBackgroundColor white
+skinparam ActorBorderColor black
+skinparam ActorFontColor black
+
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ParticipantFontColor black
+
+skinparam SequenceLifeLineBackgroundColor white
+skinparam SequenceLifeLineBorderColor black
+
+skinparam ArrowColor black
+skinparam ArrowFontColor black
+
+participant ": ViewCustomersViewModel" as vm
+participant ":CustomerRepository" as customerRepo
+
+activate vm
+
+opt Search 
+    [o-> vm : SearchCustomer(searchText : string)
+    activate vm
+    alt name
+        vm -> vm : FilterCustomers()
+        activate vm
+        vm -> customerRepo : Customers
+        customerRepo -->> vm : List<Customer>
+        deactivate vm
+    else phone
+        vm -> vm : FilterCustomers()
+        activate vm
+        vm -> customerRepo : Customers
+        customerRepo -->> vm : List<Customer>
+        deactivate vm
+    end
+    deactivate vm
+end
+
+[o-> vm : SelectCustomer(customer : Customer)
+
+@enduml

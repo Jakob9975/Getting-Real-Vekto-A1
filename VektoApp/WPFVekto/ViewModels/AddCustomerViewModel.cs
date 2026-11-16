@@ -10,7 +10,6 @@ namespace WPFVekto.ViewModels
     public class AddCustomerViewModel(CustomerRepository customerRepo) : INotifyPropertyChanged
     {
         private CustomerRepository customerRepo = customerRepo;
-
         public event PropertyChangedEventHandler? PropertyChanged;
 
         private string statusFieldContent = "";

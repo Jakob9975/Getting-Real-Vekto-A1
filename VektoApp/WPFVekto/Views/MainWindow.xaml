@@ -16,7 +16,9 @@
 
         <DockPanel Grid.Row="0" Background="#7FFFFFFF" LastChildFill="False">
             <Button x:Name="addCustomerBtn" Content="Opret kunde" Width="120" Style="{StaticResource OutlineButton}" Click="addCustomerBtn_Click"/>
+            <Button x:Name="viewCustomerButton" Content="Se Kunder" Width="120" Style="{StaticResource OutlineButton}" Click="viewCustomerButton_Click"/>
             <Button x:Name="addBicycleBtn" Content="Opret cykel" Width="120" Style="{StaticResource OutlineButton}" Click="addBicycleBtn_Click"/>
+
             <Image Source="/Files/Vetko_Logo.png" Margin="10" VerticalAlignment="Center" Width="100" DockPanel.Dock="Right"/>
         </DockPanel>
 

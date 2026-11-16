@@ -39,5 +39,13 @@ namespace WPFVekto
                 MessageBox.Show("Cyklen er gemt!", "Gemt", MessageBoxButton.OK, MessageBoxImage.None);
             }
         }
+
+        private void viewCustomerButton_Click(object sender, RoutedEventArgs e)
+        {
+            ViewCustomersWindow window = new(mainViewModel.CustomerRepo);
+
+            window.ShowDialog();
+
+        }
     }
 }

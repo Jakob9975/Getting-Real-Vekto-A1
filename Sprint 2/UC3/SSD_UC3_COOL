@@ -1,0 +1,38 @@
+
+@startuml
+hide footbox
+skinparam backgroundColor white
+skinparam ActorStyle stickman
+skinparam ActorBorderColor black
+skinparam ActorFontColor black 
+skinparam ActorBackgroundColor white
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ParticipantFontColor black
+skinparam ArrowColor black
+skinparam ArrowFontColor black
+skinparam GroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+
+actor ": Værkstedsmedarbejder" as VM
+participant ": System" as Sys
+
+VM -> Sys: åbnKundeListe
+
+opt søg efter kunde
+    alt søg efter navn
+        VM -> Sys: søgKunde(navn)
+        Sys -->> VM: visMatchendeKunder
+    else søg efter telefonnummer
+        VM -> Sys: søgKunde(telefonnummer)
+        Sys -->> VM: visMatchendeKunder
+    end
+end
+
+VM -> Sys: vælgKunde(kunde)
+Sys -->> VM: visKundeInfo(kunde)
+
+
+
+@enduml

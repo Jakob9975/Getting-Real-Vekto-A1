@@ -1,0 +1,68 @@
+﻿<Window x:Class="WPFVekto.Views.ViewCustomersWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WPFVekto"
+        mc:Ignorable="d"
+        Title="Kunder" Height="600" Width="1000"
+        Background="#FFFCF1DA" FontFamily="Segoe UI" FontSize="14" Foreground="#FF1F1F1F">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Background="#7FFFFFFF" LastChildFill="False">
+            <Button x:Name="addCustomerButton" Content="Opret kunde" Width="120" Style="{StaticResource OutlineButton}" Click="addCustomerButton_Click"/>
+            <Image Source="/Files/Vetko_Logo.png" Margin="10" VerticalAlignment="Center" Width="100" DockPanel.Dock="Right"/>
+        </DockPanel>
+
+        <DataGrid x:Name="customerGrid" ItemsSource="{Binding Customers}" Grid.Row="1"
+                  AutoGenerateColumns="False" IsReadOnly="True"
+                  Background="{x:Null}" RowBackground="Transparent"
+                  BorderThickness="0"
+                  HeadersVisibility="Column"
+                  GridLinesVisibility="All"
+                  HorizontalGridLinesBrush="#FFEADFC8"
+                  VerticalGridLinesBrush="#FFEADFC8"
+                  RowHeight="56"
+                  ColumnHeaderHeight="44"
+                  CanUserResizeRows="False"
+                  AlternatingRowBackground="#06000000"
+                  AlternationCount="2">
+
+            <!-- Column headers: bold, slightly darker band -->
+            <DataGrid.ColumnHeaderStyle>
+                <Style TargetType="DataGridColumnHeader">
+                    <Setter Property="Background" Value="#FFF5EAD6"/>
+                    <Setter Property="Foreground" Value="#FF1F1F1F"/>
+                    <Setter Property="FontWeight" Value="SemiBold"/>
+                    <Setter Property="Padding" Value="20,0,10,0"/>
+                    <Setter Property="BorderBrush" Value="#FFEADFC8"/>
+                    <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                    <Setter Property="VerticalContentAlignment" Value="Center"/>
+                </Style>
+            </DataGrid.ColumnHeaderStyle>
+
+            <!-- Cells: no blue focus border, soft beige when selected -->
+            <DataGrid.CellStyle>
+                <Style TargetType="DataGridCell">
+                    <Setter Property="BorderThickness" Value="0"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Background" Value="#FFF0E2C4"/>
+                            <Setter Property="Foreground" Value="#FF1F1F1F"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.CellStyle>
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Telefon" Binding="{Binding PhoneNumber}" Width="*" ElementStyle="{StaticResource CellText}"/>
+                <DataGridTextColumn Header="Navn" Binding="{Binding Name}" Width="*" ElementStyle="{StaticResource CellText}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</Window>

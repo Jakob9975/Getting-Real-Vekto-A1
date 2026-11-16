@@ -114,13 +114,9 @@ namespace WPFVekto.ViewModels
         {
             Customers.Clear();
 
-            foreach (Customer customer in customerRepo.CustomerList)
+            foreach (Customer customer in customerRepo.FindCustomer(customerSearch))
             {
-                if (customer.Name.Contains(customerSearch, StringComparison.OrdinalIgnoreCase)
-                    || customer.PhoneNumber.Contains(customerSearch, StringComparison.OrdinalIgnoreCase))
-                {
-                    Customers.Add(customer);
-                }
+                Customers.Add(customer);
             }
         }
 
