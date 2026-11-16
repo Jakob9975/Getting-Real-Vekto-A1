@@ -22,6 +22,9 @@ namespace WPFVekto
         private void saveBtn_Click(object sender, RoutedEventArgs e)
         {
             mvm.Save();
+            Close();
+            MessageBox.Show("Kunden er gemt!", "Gemt", MessageBoxButton.OK, MessageBoxImage.None);
+            
         }
     }
 }

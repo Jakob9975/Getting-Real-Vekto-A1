@@ -21,6 +21,8 @@ namespace WPFVekto.Views
         private void saveBtn_Click(object sender, RoutedEventArgs e)
         {
             viewModel.EnterCustomerDetails(viewModel.TextBoxName, viewModel.TextBoxPhone);
+            Close();
+            MessageBox.Show("Kunden er gemt!", "Gemt", MessageBoxButton.OK, MessageBoxImage.None);
         }
     }
 }

@@ -24,20 +24,16 @@ namespace WPFVekto
         {
             AddCustomerWindow window = new(mainViewModel.CustomerRepo);
 
-            if (window.ShowDialog() == false)
-            {
-                MessageBox.Show("Kunden er gemt!", "Gemt", MessageBoxButton.OK, MessageBoxImage.None);
-            }
+            window.ShowDialog();
+          
         }
 
         private void addBicycleBtn_Click(object sender, RoutedEventArgs e)
         {
             AddBicycleWindow window = new(mainViewModel.CustomerRepo, mainViewModel.BicycleRepo);
 
-            if (window.ShowDialog() == false)
-            {
-                MessageBox.Show("Cyklen er gemt!", "Gemt", MessageBoxButton.OK, MessageBoxImage.None);
-            }
+            window.ShowDialog();
+           
         }
     }
 }
