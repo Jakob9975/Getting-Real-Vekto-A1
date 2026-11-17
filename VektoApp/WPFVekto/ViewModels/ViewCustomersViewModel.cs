@@ -8,6 +8,7 @@ namespace WPFVekto.ViewModels
 {
     public class ViewCustomersViewModel : INotifyPropertyChanged
     {
+        // Interface implementation
         public event PropertyChangedEventHandler? PropertyChanged;
         protected void OnPropertyChanged(string propertyName = null)
         {
@@ -16,14 +17,18 @@ namespace WPFVekto.ViewModels
                 PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
             }
         }
-        private CustomerRepository customerRepo { get; }
-        private ObservableCollection<Customer> customers;
+
+        // Fields
+        private CustomerRepository _customerRepo { get; }
+
+        // Properties
+        private ObservableCollection<Customer> _customers;
         public ObservableCollection<Customer> Customers
         {
-            get { return customers; }
+            get { return _customers; }
             set
             {
-                customers = value;
+                _customers = value;
                 OnPropertyChanged(nameof(Customers));
             }
         }
@@ -38,35 +43,37 @@ namespace WPFVekto.ViewModels
             get { return SelectedCustomer.PhoneNumber; }
         }
 
-        private string customerSearch = "";
+        private string _customerSearch = "";
         public string CustomerSearch {
-            get { return customerSearch; }
+            get { return _customerSearch; }
             set
             {
-                customerSearch = value;
+                _customerSearch = value;
                 OnPropertyChanged(nameof(CustomerSearch));
                 FilterCustomers();
             }
         }
 
+        // Constructor
         public ViewCustomersViewModel(CustomerRepository customerRepo)
         {
-            this.customerRepo = customerRepo;
+            _customerRepo = customerRepo;
 
             Customers = customerRepo.CustomerList;
         }
 
+        // Methods
         private void FilterCustomers()
         {
-            if (string.IsNullOrWhiteSpace(customerSearch))
+            if (string.IsNullOrWhiteSpace(_customerSearch))
             {
-                Customers = customerRepo.CustomerList;
+                Customers = _customerRepo.CustomerList;
                 return;
             }
 
             ObservableCollection<Customer> matchingCustomers = new();
 
-            foreach (Customer customer in customerRepo.FindCustomer(customerSearch))
+            foreach (Customer customer in _customerRepo.FindCustomer(_customerSearch))
             {
                 matchingCustomers.Add(customer);
             }
