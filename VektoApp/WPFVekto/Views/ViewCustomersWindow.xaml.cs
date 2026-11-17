@@ -10,21 +10,23 @@ namespace WPFVekto.Views
     public partial class ViewCustomersWindow : Window
     {
         private ViewCustomersViewModel viewModel;
+        private CustomerRepository customerRepository;
+
         public ViewCustomersWindow(CustomerRepository customerRepository)
         {
             InitializeComponent();
 
+            this.customerRepository = customerRepository;
             viewModel = new ViewCustomersViewModel(customerRepository);
             DataContext = viewModel;
         }
 
         private void addCustomerButton_Click(object sender, RoutedEventArgs e)
         {
-            AddCustomerWindow window = new(viewModel.CustomerRepo);
+            AddCustomerWindow window = new(customerRepository);
 
             if (window.ShowDialog() == false)
             {
-                viewModel.Customers.Add(viewModel.CustomerRepo.CustomerList.LastOrDefault());
                 MessageBox.Show("Kunden er gemt!", "Gemt", MessageBoxButton.OK, MessageBoxImage.None);
             }
         }

@@ -16,8 +16,17 @@ namespace WPFVekto.ViewModels
                 PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
             }
         }
-        public CustomerRepository CustomerRepo { get; }
-        public ObservableCollection<Customer> Customers { get; } = new ObservableCollection<Customer>();
+        private CustomerRepository customerRepo { get; }
+        private ObservableCollection<Customer> customers;
+        public ObservableCollection<Customer> Customers
+        {
+            get { return customers; }
+            set
+            {
+                customers = value;
+                OnPropertyChanged(nameof(Customers));
+            }
+        }
 
         public Customer SelectedCustomer { get; set; }
         public string SelectedCustomerName
@@ -29,7 +38,7 @@ namespace WPFVekto.ViewModels
             get { return SelectedCustomer.PhoneNumber; }
         }
 
-        private string customerSearch;
+        private string customerSearch = "";
         public string CustomerSearch {
             get { return customerSearch; }
             set
@@ -42,22 +51,27 @@ namespace WPFVekto.ViewModels
 
         public ViewCustomersViewModel(CustomerRepository customerRepo)
         {
-            CustomerRepo = customerRepo;
+            this.customerRepo = customerRepo;
 
-            foreach (Customer customer in customerRepo.CustomerList)
-            {
-                Customers.Add(customer);
-            }
+            Customers = customerRepo.CustomerList;
         }
 
         private void FilterCustomers()
         {
-            Customers.Clear();
-
-            foreach (Customer customer in CustomerRepo.FindCustomer(customerSearch))
+            if (string.IsNullOrWhiteSpace(customerSearch))
             {
-                Customers.Add(customer);
+                Customers = customerRepo.CustomerList;
+                return;
             }
+
+            ObservableCollection<Customer> matchingCustomers = new();
+
+            foreach (Customer customer in customerRepo.FindCustomer(customerSearch))
+            {
+                matchingCustomers.Add(customer);
+            }
+
+            Customers = matchingCustomers;
         }
     }
 }
