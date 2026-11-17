@@ -15,6 +15,8 @@ skinparam GroupBorderColor black
 skinparam NoteBackgroundColor white
 skinparam NoteBorderColor black
 
+title Se kundeoplysninger
+
 actor ": Værkstedsmedarbejder" as VM
 participant ": System" as Sys
 
@@ -22,7 +24,7 @@ VM -> Sys: åbnKundeListe
 
 Sys -->> VM: visKundeListe
 
-VM -> Sys: vælgKunde(kunde)
-Sys -->> VM: visKundeInfo(kunde)
+VM -> Sys: vælgKunde(telefonnummer)
+Sys -->> VM: visKundeInfo(telefonnummer, navn)
 
 @enduml
