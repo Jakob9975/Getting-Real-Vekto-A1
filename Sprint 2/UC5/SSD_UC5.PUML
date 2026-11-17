@@ -1,5 +1,4 @@
-
-@startuml
+@startuml UC5
 hide footbox
 skinparam backgroundColor white
 skinparam ActorStyle stickman
