@@ -1,0 +1,28 @@
+
+@startuml
+hide footbox
+skinparam backgroundColor white
+skinparam ActorStyle stickman
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ParticipantFontColor black
+skinparam ArrowColor black
+skinparam ArrowFontColor black
+skinparam GroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+
+actor "Værkstedsmedarbejder" as VM
+participant ": System" as Sys
+
+VM -> Sys: vælgKunde()
+Sys -->> VM: visKundeoplysninger()
+VM -> Sys: redigerCykeloplysninger(mærke, model)
+
+
+Sys -->> VM: aktiverGemKnap()
+
+VM -> Sys: gemCykel()
+Sys -->> VM: visBekræftelse("Gemt!")
+
+@enduml
