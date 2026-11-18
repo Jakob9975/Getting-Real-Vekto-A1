@@ -1,0 +1,84 @@
+
+@startuml
+
+left to right direction
+
+hide stereotypes
+hide circle
+hide empty members
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam roundCorner 0
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+skinparam class {
+    BackgroundColor white
+    BorderColor black
+    FontColor black
+    RoundCorner 0
+}
+
+skinparam ArrowColor black
+
+package "View" as UI {
+    class MainWindow
+    class ViewCustomersWindow
+    class AddCustomerWindow
+    class AddBicycleWindow
+}
+
+package "ViewModel" as Application {
+    class MainViewModel
+    class ViewCustomersViewModel
+    class AddCustomerViewModel
+    class AddBicycleViewModel
+    interface INotifyPropertyChanged
+}
+
+package "Model" as Domain {
+    class CustomerRepository
+    class BicycleRepository
+    class Customer
+    class Bicycle
+}
+
+' VIEW
+
+MainWindow --> MainViewModel
+MainWindow ..> ViewCustomersWindow
+MainWindow ..> AddCustomerWindow
+MainWindow ..> AddBicycleWindow
+
+ViewCustomersWindow --> ViewCustomersViewModel
+ViewCustomersWindow ..> AddCustomerWindow
+
+AddCustomerWindow --> AddCustomerViewModel
+AddBicycleWindow --> AddBicycleViewModel
+
+' VIEWMODEL
+
+MainViewModel --> CustomerRepository
+MainViewModel --> BicycleRepository
+
+ViewCustomersViewModel --> CustomerRepository
+AddCustomerViewModel --> CustomerRepository
+
+AddBicycleViewModel --> CustomerRepository
+AddBicycleViewModel --> BicycleRepository
+AddBicycleViewModel --> Bicycle
+
+MainViewModel ..|> INotifyPropertyChanged
+ViewCustomersViewModel ..|> INotifyPropertyChanged
+AddCustomerViewModel ..|> INotifyPropertyChanged
+AddBicycleViewModel ..|> INotifyPropertyChanged
+
+' MODEL
+
+CustomerRepository --> Customer
+BicycleRepository --> Bicycle
+Bicycle --> Customer
+
+@enduml
