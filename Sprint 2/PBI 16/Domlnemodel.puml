@@ -1,0 +1,28 @@
+@startuml
+title UC8 - Registrer en reparation
+
+hide circle
+hide empty members
+
+class Kunde {
+    navn
+    telefonnummer
+}
+
+class Cykel {
+    mærke
+    model
+}
+
+class Reparationsordre {
+    ordreId
+    dato
+    beskrivelse
+    status
+    planlagt dato 
+}
+
+Kunde "1" -- "0.." Cykel
+Cykel "1" -- "0.." Reparationsordre
+
+@enduml
