@@ -34,11 +34,16 @@ namespace WPFVekto.ViewModels
         }
 
         public Customer SelectedCustomer 
-        { get 
-            { return _selectedCustomer; } 
+        { 
+            get 
+            { 
+                return _selectedCustomer;
+            }
+            
             set 
-            { _selectedCustomer = value; 
-            OnPropertyChanged(nameof(SelectedCustomer)); 
+            { 
+                _selectedCustomer = value; 
+                OnPropertyChanged(nameof(SelectedCustomer)); 
                 OnPropertyChanged(nameof(SelectedCustomerName));  
                 OnPropertyChanged(nameof(SelectedCustomerPhoneNumber)); 
             } 
@@ -48,7 +53,6 @@ namespace WPFVekto.ViewModels
         public string SelectedCustomerName
         {
             get { if (SelectedCustomer == null) return ""; return SelectedCustomer.Name; }
-         
         }
         public string SelectedCustomerPhoneNumber
         {

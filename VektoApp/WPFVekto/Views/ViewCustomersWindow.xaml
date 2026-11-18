@@ -65,7 +65,7 @@
                 <DataGridTextColumn Header="Navn" Binding="{Binding Name}" Width="*" ElementStyle="{StaticResource CellText}"/>
             </DataGrid.Columns>
         </DataGrid>
-        <StackPanel Grid.Row="1" Margin="702,5,5,0" Height="495" VerticalAlignment="Top" >
+        <StackPanel Grid.Row="1" Margin="702,0,0,0" Height="495" VerticalAlignment="Center" Background="#0C000000" >
             <Label Content="Navn"/>
             <Label Content="{Binding SelectedCustomerName}"/>
             <Label Content="Telefon"/>
