@@ -1,0 +1,91 @@
+@startuml
+left to right direction
+hide stereotypes
+hide circle
+hide empty members
+skinparam style strictuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam roundCorner 0
+skinparam packageStyle rectangle
+skinparam linetype ortho
+skinparam nodesep 25
+skinparam ranksep 60
+
+skinparam class {
+    BackgroundColor white
+    BorderColor black
+    FontColor black
+    RoundCorner 0
+}
+skinparam ArrowColor black
+
+package View {
+    class MainWindow
+    class ViewCustomersWindow
+    class AddCustomerWindow
+    class EditCustomerWindow
+    class AddBicycleWindow
+}
+
+package ViewModel {
+    class MainViewModel
+    class ViewCustomersViewModel
+    class AddCustomerViewModel
+    class EditCustomerViewModel
+    class AddBicycleViewModel
+    interface INotifyPropertyChanged
+}
+
+package Model {
+    class CustomerRepository
+    class BicycleRepository
+    class Customer
+    class Bicycle
+}
+
+' VIEW RELATIONER (interne holdes på samme niveau med .>)
+MainWindow .> ViewCustomersWindow
+MainWindow .> AddCustomerWindow
+MainWindow .> AddBicycleWindow
+ViewCustomersWindow .> AddCustomerWindow
+ViewCustomersWindow .> EditCustomerWindow
+
+' VIEW -> VIEWMODEL
+MainWindow --> MainViewModel
+ViewCustomersWindow --> ViewCustomersViewModel
+AddCustomerWindow --> AddCustomerViewModel
+EditCustomerWindow --> EditCustomerViewModel
+AddBicycleWindow --> AddBicycleViewModel
+
+' INTERFACE REALIZATION (holdes inde i ViewModel med .|>)
+MainViewModel .|> INotifyPropertyChanged
+ViewCustomersViewModel .|> INotifyPropertyChanged
+AddCustomerViewModel .|> INotifyPropertyChanged
+EditCustomerViewModel .|> INotifyPropertyChanged
+AddBicycleViewModel .|> INotifyPropertyChanged
+
+' VIEWMODEL -> MODEL
+MainViewModel --> CustomerRepository
+MainViewModel --> BicycleRepository
+
+ViewCustomersViewModel --> CustomerRepository
+ViewCustomersViewModel --> Customer
+
+AddCustomerViewModel --> CustomerRepository
+AddCustomerViewModel --> Customer
+
+EditCustomerViewModel --> CustomerRepository
+EditCustomerViewModel --> Customer
+
+AddBicycleViewModel --> CustomerRepository
+AddBicycleViewModel --> BicycleRepository
+AddBicycleViewModel --> Bicycle
+AddBicycleViewModel --> Customer
+
+' MODEL RELATIONER
+CustomerRepository --> Customer
+BicycleRepository --> Bicycle
+Bicycle .> Customer
+
+@enduml

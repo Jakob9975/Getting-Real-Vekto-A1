@@ -1,0 +1,47 @@
+@startuml
+skinparam style strictuml
+hide footbox
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam sequenceParticipantBorderColor black
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceLifeLineBorderColor black
+skinparam sequenceArrowColor black
+skinparam noteBackgroundColor #FEFECE
+skinparam noteBorderColor #A80036
+
+Title __UC5: Rediger Cykeloplysninger__
+participant ":EditBicycleViewModel" as VM
+participant "bicycle : Bicycle" as B
+
+[-> VM : SelectedBicycle = bicycle
+activate VM
+note right of VM
+    Displays the selected bicycle's
+    Make and Model.
+end note
+deactivate VM
+
+[-> VM : Make = newMake
+activate VM
+VM -> VM : AllowSaving()
+deactivate VM
+
+[-> VM : Model = newModel
+activate VM
+VM -> VM : AllowSaving()
+deactivate VM
+
+[-> VM : Save()
+activate VM
+opt CanSave
+    VM -> B : Make = Make
+    VM -> B : Model = Model
+    note right of B
+        Updates bicycle's Make
+        and Model.
+    end note
+end
+deactivate VM
+
+@enduml

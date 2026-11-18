@@ -1,0 +1,47 @@
+@startuml
+skinparam style strictuml
+hide footbox
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam sequenceParticipantBorderColor black
+skinparam sequenceParticipantBackgroundColor white
+skinparam sequenceLifeLineBorderColor black
+skinparam sequenceArrowColor black
+skinparam noteBackgroundColor #FEFECE
+skinparam noteBorderColor #A80036
+
+title __UC4: Rediger Kundeoplysninger__
+participant ":ViewCustomersViewModel" as VM
+participant "customer : Customer" as C
+
+[-> VM : SelectedCustomer = customer
+activate VM
+note right of VM
+    Displays the selected customer's
+    Name and PhoneNumber.
+end note
+deactivate VM
+
+[-> VM : SelectedCustomerName = newName
+activate VM
+VM -> VM : RefreshCanSave()
+deactivate VM
+
+[-> VM : SelectedCustomerPhoneNumber = newPhoneNumber
+activate VM
+VM -> VM : RefreshCanSave()
+deactivate VM
+
+[-> VM : Save()
+activate VM
+opt CanSave
+    VM -> C : Name = SelectedCustomerName
+    VM -> C : PhoneNumber = SelectedCustomerPhoneNumber
+    note right of C
+        Updates customer's Name
+        and PhoneNumber.
+    end note
+end
+deactivate VM
+
+@enduml
