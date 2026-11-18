@@ -33,14 +33,26 @@ namespace WPFVekto.ViewModels
             }
         }
 
-        public Customer SelectedCustomer { get; set; }
+        public Customer SelectedCustomer 
+        { get 
+            { return _selectedCustomer; } 
+            set 
+            { _selectedCustomer = value; 
+            OnPropertyChanged(nameof(SelectedCustomer)); 
+                OnPropertyChanged(nameof(SelectedCustomerName));  
+                OnPropertyChanged(nameof(SelectedCustomerPhoneNumber)); 
+            } 
+        }
+        private Customer _selectedCustomer;
+
         public string SelectedCustomerName
         {
-            get { return SelectedCustomer.Name; }
+            get { if (SelectedCustomer == null) return ""; return SelectedCustomer.Name; }
+         
         }
         public string SelectedCustomerPhoneNumber
         {
-            get { return SelectedCustomer.PhoneNumber; }
+            get { if (SelectedCustomer == null) return ""; return SelectedCustomer.PhoneNumber; }
         }
 
         private string _customerSearch = "";

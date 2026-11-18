@@ -31,7 +31,8 @@
                   ColumnHeaderHeight="44"
                   CanUserResizeRows="False"
                   AlternatingRowBackground="#06000000"
-                  AlternationCount="2">
+                  AlternationCount="2" Margin="0,0,298,0"
+                  SelectedItem="{Binding SelectedCustomer}">
 
             <!-- Column headers: bold, slightly darker band -->
             <DataGrid.ColumnHeaderStyle>
@@ -64,5 +65,11 @@
                 <DataGridTextColumn Header="Navn" Binding="{Binding Name}" Width="*" ElementStyle="{StaticResource CellText}"/>
             </DataGrid.Columns>
         </DataGrid>
+        <StackPanel Grid.Row="1" Margin="702,5,5,0" Height="495" VerticalAlignment="Top" >
+            <Label Content="Navn"/>
+            <Label Content="{Binding SelectedCustomerName}"/>
+            <Label Content="Telefon"/>
+            <Label Content="{Binding SelectedCustomerPhoneNumber}"/>
+        </StackPanel>
     </Grid>
 </Window>
