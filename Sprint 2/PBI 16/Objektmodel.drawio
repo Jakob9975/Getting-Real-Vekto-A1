@@ -1,0 +1,37 @@
+<mxfile host="65bd71144e">
+    <diagram id="8KoA_GKx8Pov3o3Ptpcs" name="Page-1">
+        <mxGraphModel dx="694" dy="389" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+            <root>
+                <mxCell id="0"/>
+                <mxCell id="1" parent="0"/>
+                <mxCell id="titel" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=20;fontStyle=1;" value="Objektmodel for UC8 – Registrer en reparation" vertex="1">
+                    <mxGeometry height="40" width="910" x="40" y="30" as="geometry"/>
+                </mxCell>
+                <mxCell id="kundeTitel" parent="1" style="text;align=center;fontSize=16;fontStyle=1;" value="Kunde" vertex="1">
+                    <mxGeometry height="30" width="210" x="40" y="85" as="geometry"/>
+                </mxCell>
+                <mxCell id="cykelTitel" parent="1" style="text;align=center;fontSize=16;fontStyle=1;" value="Cykel" vertex="1">
+                    <mxGeometry height="30" width="200" x="320" y="85" as="geometry"/>
+                </mxCell>
+                <mxCell id="ordreTitel" parent="1" style="text;align=center;fontSize=16;fontStyle=1;" value="Reparationsordre" vertex="1">
+                    <mxGeometry height="30" width="360" x="590" y="85" as="geometry"/>
+                </mxCell>
+                <mxCell id="kunde" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=15;" value="Ben Beson&lt;br&gt;12 34 56 78" vertex="1">
+                    <mxGeometry height="90" width="210" x="40" y="165" as="geometry"/>
+                </mxCell>
+                <mxCell id="cykel" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=15;" value="Mustang&lt;br&gt;Superspeed" vertex="1">
+                    <mxGeometry height="90" width="200" x="320" y="165" as="geometry"/>
+                </mxCell>
+                <mxCell id="ordre" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;fontSize=15;" value="Ordre-ID: 001&lt;br&gt;Dato: 18.11.2026&lt;br&gt;Beskrivelse: Justér bagbremsen&lt;br&gt;Status: Registreret&lt;br&gt;Planlagt dato: Ikke fastlagt" vertex="1">
+                    <mxGeometry height="160" width="360" x="590" y="130" as="geometry"/>
+                </mxCell>
+                <mxCell id="kundeCykel" edge="1" parent="1" source="kunde" style="endArrow=none;strokeColor=#000000;" target="cykel">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+                <mxCell id="cykelOrdre" edge="1" parent="1" source="cykel" style="endArrow=none;strokeColor=#000000;" target="ordre">
+                    <mxGeometry relative="1" as="geometry"/>
+                </mxCell>
+            </root>
+        </mxGraphModel>
+    </diagram>
+</mxfile>
