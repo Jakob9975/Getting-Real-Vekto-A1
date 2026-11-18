@@ -1,0 +1,45 @@
+@startuml
+hide footbox
+skinparam backgroundColor white
+skinparam ActorStyle stickman
+skinparam ActorBorderColor black
+skinparam ActorFontColor black
+skinparam ActorBackgroundColor white
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ParticipantFontColor black
+skinparam ArrowColor black
+skinparam ArrowFontColor black
+skinparam GroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+skinparam style strictUML
+
+title __UC8: Registrer reparationsordrer__
+
+actor ": Medarbejder" as VM
+participant ": System" as Sys
+
+VM -> Sys : opretNyreparationsordre()
+
+loop for hver ændring i søgefeltet
+    VM -> Sys: søgKunder(Telefonnummer)
+    Sys -->> VM: visMatchendeKunder
+end
+
+VM -> Sys: vælgKunde(kunde)
+Sys -->> VM : kundensCykler
+
+VM -> Sys: vælgCykel(cykel)
+
+VM -> Sys : angivReparationsbehov(beskrivelse)
+
+opt planlagt færdiggørelsesdato angives
+    VM -> Sys : angivPlanlagtFærdiggørelsesdato(dato)
+end
+
+VM -> Sys : gemReparationsordre()
+
+Sys -->> VM : bekræftelse, ordreId
+
+@enduml
