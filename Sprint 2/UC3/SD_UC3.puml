@@ -1,47 +1,42 @@
-
 @startuml
 hide footbox
+skinparam monochrome true
 
-skinparam backgroundColor white
-skinparam ActorStyle stickman
-skinparam ActorBackgroundColor white
-skinparam ActorBorderColor black
-skinparam ActorFontColor black
+participant ":ViewCustomersWindow" as view
+participant ":ViewCustomersViewModel" as vm
+participant ":CustomerRepository" as repo
 
-skinparam ParticipantBackgroundColor white
-skinparam ParticipantBorderColor black
-skinparam ParticipantFontColor black
-
-skinparam SequenceLifeLineBackgroundColor white
-skinparam SequenceLifeLineBorderColor black
-
-skinparam ArrowColor black
-skinparam ArrowFontColor black
-
-participant ": ViewCustomersViewModel" as vm
-participant ":CustomerRepository" as customerRepo
-
+view -> vm : «create» ViewCustomersViewModel(customerRepository)
 activate vm
+vm -> repo : hent CustomerList
+repo --> vm : ObservableCollection<Customer>
+vm -> vm : Customers = CustomerList
+deactivate vm
 
-opt Search 
-    [o-> vm : SearchCustomer(searchText : string)
+
+note over view, vm
+  DataGrid viser Customers via ItemsSource.
+end note
+
+opt Når CustomerSearch sættes
+    [-> vm : CustomerSearch = searchText
     activate vm
-    alt name
-        vm -> vm : FilterCustomers()
-        activate vm
-        vm -> customerRepo : Customers
-        customerRepo -->> vm : List<Customer>
-        deactivate vm
-    else phone
-        vm -> vm : FilterCustomers()
-        activate vm
-        vm -> customerRepo : Customers
-        customerRepo -->> vm : List<Customer>
-        deactivate vm
+    vm -> vm : OnPropertyChanged(nameof(CustomerSearch))
+    vm -> vm : FilterCustomers()
+
+    alt Søgeteksten er tom eller kun mellemrum
+        vm -> repo : hent CustomerList
+        repo --> vm : ObservableCollection<Customer>
+        vm -> vm : Customers = CustomerList
+    else Der er indtastet en søgetekst
+        vm -> repo : FindCustomer(searchText)
+        repo --> vm : List<Customer>
+        vm -> vm : Kopiér resultater til ObservableCollection<Customer>
+        vm -> vm : Customers = matchingCustomers
     end
+
+    vm -> vm : OnPropertyChanged(nameof(Customers))
     deactivate vm
 end
-
-[o-> vm : SelectCustomer(customer : Customer)
 
 @enduml
