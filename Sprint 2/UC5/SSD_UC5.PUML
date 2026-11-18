@@ -1,0 +1,36 @@
+@startuml
+hide footbox
+skinparam backgroundColor white
+skinparam ActorStyle stickman
+skinparam ActorBorderColor black
+skinparam ActorFontColor black
+skinparam ActorBackgroundColor white
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ParticipantFontColor black
+skinparam ArrowColor black
+skinparam ArrowFontColor black
+skinparam GroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+skinparam style strictUML
+
+title __UC5: Rediger Cykeloplysninger__
+actor "Værkstedsmedarbejder" as VM
+participant ": System" as Sys
+
+VM -> Sys: findCykel(telefonnummer)
+Sys -->> VM: visCykler(mærke, model, kunde)
+
+VM -> Sys: redigerCykeloplysninger()
+Sys -->> VM: visCykeloplysninger(mærke, model)
+
+VM -> Sys: indtastCykeloplysninger(mærke, model)
+
+
+Sys -->> VM: aktiverGemKnap()
+
+VM -> Sys: gemCykel()
+Sys -->> VM: visBekræftelse("Gemt!")
+
+@enduml

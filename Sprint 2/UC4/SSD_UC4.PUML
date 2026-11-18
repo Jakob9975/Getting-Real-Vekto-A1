@@ -1,0 +1,36 @@
+@startuml
+hide footbox
+skinparam backgroundColor white
+skinparam ActorStyle stickman
+skinparam ActorBorderColor black
+skinparam ActorFontColor black
+skinparam ActorBackgroundColor white
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ParticipantFontColor black
+skinparam ArrowColor black
+skinparam ArrowFontColor black
+skinparam GroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+skinparam style strictUML
+
+title __UC4: Rediger Kundeoplysninger__
+actor "Værkstedsmedarbejder" as VM
+participant ": System" as Sys
+
+VM -> Sys: findKunde(telefonnummer)
+Sys -->> VM: visKundeoplysninger(navn, telefonnummer)
+
+VM -> Sys: redigerKundeoplysninger()
+Sys -->> VM: visKundeOplysninger(navn, telefonnummer)
+
+VM -> Sys: indtastKundeoplysninger(navn, telefonnummer)
+
+
+Sys -->> VM: aktiverGemKnap()
+
+VM -> Sys: gemCykel()
+Sys -->> VM: visBekræftelse("Gemt!")
+
+@enduml
