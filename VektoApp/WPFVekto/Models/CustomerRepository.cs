@@ -1,12 +1,14 @@
-﻿namespace WPFVekto.Models
+﻿using System.Collections.ObjectModel;
+
+namespace WPFVekto.Models
 {
     public class CustomerRepository
     {
-        public List<Customer> CustomerList { get; }
+        public ObservableCollection<Customer> CustomerList { get; }
 
         public CustomerRepository()
         {
-            CustomerList = new List<Customer>();
+            CustomerList = new();
         }
 
         public void CreateCustomer(string name, string phoneNumber)
@@ -27,18 +29,14 @@
             return false;
         }
 
-        public List<Customer> FindByPhoneNumber(string phoneNumber)
+        public List<Customer> FindCustomer(string search)
         {
-            if (CustomerList.Count == 0)
-            {
-                return null;
-            }
-
             List<Customer> matchingCustomers = new List<Customer>();
 
             foreach (Customer customer in CustomerList)
             {
-                if (customer.PhoneNumber == phoneNumber)
+                if (customer.Name.Contains(search, StringComparison.OrdinalIgnoreCase)
+                    || customer.PhoneNumber.Contains(search, StringComparison.OrdinalIgnoreCase))
                 {
                     matchingCustomers.Add(customer);
                 }

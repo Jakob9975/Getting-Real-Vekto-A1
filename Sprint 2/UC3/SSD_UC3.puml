@@ -1,0 +1,30 @@
+
+@startuml
+hide footbox
+skinparam backgroundColor white
+skinparam ActorStyle stickman
+skinparam ActorBorderColor black
+skinparam ActorFontColor black 
+skinparam ActorBackgroundColor white
+skinparam ParticipantBackgroundColor white
+skinparam ParticipantBorderColor black
+skinparam ParticipantFontColor black
+skinparam ArrowColor black
+skinparam ArrowFontColor black
+skinparam GroupBorderColor black
+skinparam NoteBackgroundColor white
+skinparam NoteBorderColor black
+
+title Se kundeoplysninger
+
+actor ": Værkstedsmedarbejder" as VM
+participant ": System" as Sys
+
+VM -> Sys: åbnKundeListe
+
+Sys -->> VM: visKundeListe
+
+VM -> Sys: vælgKunde(telefonnummer)
+Sys -->> VM: visKundeInfo(telefonnummer, navn)
+
+@enduml

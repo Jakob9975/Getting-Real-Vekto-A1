@@ -1,0 +1,218 @@
+
+@startuml
+
+hide stereotypes
+hide circle
+hide empty members
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam roundCorner 0
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+skinparam class {
+    BackgroundColor white
+    BorderColor black
+    FontColor black
+    RoundCorner 0
+}
+
+skinparam ArrowColor black
+
+package View {
+
+    class MainWindow {
+        - mainViewModel : MainViewModel
+        ---
+        + MainWindow()
+        - addCustomerBtn_Click(sender : object, e : RoutedEventArgs) : void
+        - addBicycleBtn_Click(sender : object, e : RoutedEventArgs) : void
+        - viewCustomerButton_Click(sender : object, e : RoutedEventArgs) : void
+    }
+
+    class ViewCustomersWindow {
+        - viewModel : ViewCustomersViewModel
+        - customerRepository : CustomerRepository
+        ---
+        + ViewCustomersWindow(customerRepository : CustomerRepository)
+        - addCustomerButton_Click(sender : object, e : RoutedEventArgs) : void
+    }
+
+    class AddCustomerWindow {
+        - viewModel : AddCustomerViewModel
+        ---
+        + AddCustomerWindow(customerRepository : CustomerRepository)
+        - saveBtn_Click(sender : object, e : RoutedEventArgs) : void
+    }
+
+    class AddBicycleWindow {
+        - mvm : AddBicycleViewModel
+        ---
+        + AddBicycleWindow(customerRepository : CustomerRepository, bicycleRepository : BicycleRepository)
+        - saveBtn_Click(sender : object, e : RoutedEventArgs) : void
+    }
+}
+
+package ViewModel {
+
+    class MainViewModel {
+        - customerRepo : CustomerRepository
+        - bicycleRepo : BicycleRepository
+        + CustomerRepo : CustomerRepository
+        + BicycleRepo : BicycleRepository
+        + Bicycles : ObservableCollection<Bicycle> {readOnly}
+        ---
+        + MainViewModel()
+        # OnPropertyChanged(propertyName : string = null) : void
+    }
+
+    class ViewCustomersViewModel {
+        - _customerRepo : CustomerRepository {readOnly}
+        - _customers : ObservableCollection<Customer>
+        - _customerSearch : string
+        + Customers : ObservableCollection<Customer>
+        + SelectedCustomer : Customer
+        + SelectedCustomerName : string {readOnly}
+        + SelectedCustomerPhoneNumber : string {readOnly}
+        + CustomerSearch : string
+        ---
+        + ViewCustomersViewModel(customerRepo : CustomerRepository)
+        - FilterCustomers() : void
+        # OnPropertyChanged(propertyName : string = null) : void
+    }
+
+    class AddCustomerViewModel {
+        - customerRepo : CustomerRepository
+        - statusFieldContent : string
+        - statusFieldPhoneContent : string
+        - textBoxName : string
+        - textBoxPhone : string
+        - canSave : bool
+        + StatusFieldContent : string
+        + StatusFieldPhoneContent : string
+        + TextBoxName : string
+        + TextBoxPhone : string
+        + CanSave : bool
+        ---
+        + AddCustomerViewModel(customerRepo : CustomerRepository)
+        + EnterCustomerDetails(name : string, phoneNumber : string) : bool
+        + IsPhoneNumberAvailable(phoneNumber : string) : bool
+        + IsValidPhoneNumber(phoneNumber : string) : bool
+        + AllowSaving(name : string, phoneNumber : string) : bool
+        - NormalizePhoneNumber(phoneNumber : string) : string
+        - UpdatePhoneStatus() : void
+        - RefreshCanSave() : void
+        # OnPropertyChanged(propertyName : string = null) : void
+    }
+
+    class AddBicycleViewModel {
+        - customerRepo : CustomerRepository
+        - bicycleRepo : BicycleRepository
+        - bicycle : Bicycle
+        - canSave : bool
+        - selectedCustomer : Customer?
+        - customerSearch : string
+        + Customers : ObservableCollection<Customer> {readOnly}
+        + Make : string
+        + Model : string
+        + Owner : Customer
+        + SelectedCustomer : Customer?
+        + CanSave : bool {private set}
+        + CustomerSearch : string
+        ---
+        + AddBicycleViewModel(customerRepo : CustomerRepository, bicycleRepo : BicycleRepository)
+        + AllowSaving() : bool
+        + Save() : void
+        - FilterCustomers() : void
+        # OnPropertyChanged(propertyName : string = null) : void
+    }
+}
+
+package Model {
+
+    class CustomerRepository {
+        + CustomerList : ObservableCollection<Customer> {readOnly}
+        ---
+        + CustomerRepository()
+        + CreateCustomer(name : string, phoneNumber : string) : void
+        + PhoneNumberExists(phoneNumber : string) : bool
+        + FindCustomer(search : string) : List<Customer>
+    }
+
+    class BicycleRepository {
+        + BicycleList : ObservableCollection<Bicycle> {readOnly}
+        ---
+        + BicycleRepository()
+        + CreateBicycle(bicycle : Bicycle) : void
+        + GetBicyclesByCustomer(customer : Customer) : ObservableCollection<Bicycle>
+    }
+
+    class Customer {
+        + Name : string {readOnly}
+        + PhoneNumber : string {readOnly}
+        ---
+        + Customer(name : string, phoneNumber : string)
+        + ToString() : string
+    }
+
+    class Bicycle {
+        + Make : string
+        + Model : string
+        + Owner : Customer
+        ---
+        + Bicycle(make : string = null, model : string = null, owner : Customer = null)
+        + ToString() : string
+    }
+}
+
+interface INotifyPropertyChanged
+
+' VIEW RELATIONSHIPS
+
+MainWindow --> "1" MainViewModel
+MainWindow ..> ViewCustomersWindow
+MainWindow ..> AddCustomerWindow
+MainWindow ..> AddBicycleWindow
+
+ViewCustomersWindow --> "1" ViewCustomersViewModel
+ViewCustomersWindow --> "1" CustomerRepository
+ViewCustomersWindow ..> AddCustomerWindow
+
+AddCustomerWindow --> "1" AddCustomerViewModel
+AddBicycleWindow --> "1" AddBicycleViewModel
+
+' VIEWMODEL RELATIONSHIPS
+
+MainViewModel ---> "1" CustomerRepository
+MainViewModel ---> "1" BicycleRepository
+
+ViewCustomersViewModel ---> "1" CustomerRepository
+AddCustomerViewModel ---> "1" CustomerRepository
+
+AddBicycleViewModel ---> "1" CustomerRepository
+AddBicycleViewModel ---> "1" BicycleRepository
+AddBicycleViewModel ---> "1" Bicycle
+
+' MODEL RELATIONSHIPS
+
+CustomerRepository "1" --> "0..*" Customer
+BicycleRepository "1" --> "0..*" Bicycle
+Bicycle --> "0..1" Customer
+
+' INTERFACE REALIZATION
+
+MainViewModel ..|> INotifyPropertyChanged
+ViewCustomersViewModel ..|> INotifyPropertyChanged
+AddCustomerViewModel ..|> INotifyPropertyChanged
+AddBicycleViewModel ..|> INotifyPropertyChanged
+
+' INVISIBLE LINKS TO FORCE VERTICAL STACKING
+
+AddCustomerWindow -[hidden]down- AddCustomerViewModel
+AddBicycleWindow -[hidden]down- AddBicycleViewModel
+INotifyPropertyChanged -[hidden]down- CustomerRepository
+INotifyPropertyChanged -[hidden]down- BicycleRepository
+
+@enduml

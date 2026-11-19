@@ -35,5 +35,13 @@ namespace WPFVekto
             window.ShowDialog();
            
         }
+
+        private void viewCustomerButton_Click(object sender, RoutedEventArgs e)
+        {
+            ViewCustomersWindow window = new(mainViewModel.CustomerRepo);
+
+            window.ShowDialog();
+
+        }
     }
 }
