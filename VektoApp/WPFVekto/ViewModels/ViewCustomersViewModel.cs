@@ -19,7 +19,7 @@ namespace WPFVekto.ViewModels
         }
 
         // Fields
-        private CustomerRepository _customerRepo { get; }
+        public CustomerRepository CustomerRepo { get; set; }
 
         // Properties
         private ObservableCollection<Customer> _customers;
@@ -70,26 +70,25 @@ namespace WPFVekto.ViewModels
             }
         }
 
-        // Constructor
-        public ViewCustomersViewModel(CustomerRepository customerRepo)
+        // Methods
+        public void SetRepository(CustomerRepository customerRepository)
         {
-            _customerRepo = customerRepo;
+            CustomerRepo = customerRepository;
 
-            Customers = customerRepo.CustomerList;
+            Customers = CustomerRepo.CustomerList;
         }
 
-        // Methods
         private void FilterCustomers()
         {
             if (string.IsNullOrWhiteSpace(_customerSearch))
             {
-                Customers = _customerRepo.CustomerList;
+                Customers = CustomerRepo.CustomerList;
                 return;
             }
 
             ObservableCollection<Customer> matchingCustomers = new();
 
-            foreach (Customer customer in _customerRepo.FindCustomer(_customerSearch))
+            foreach (Customer customer in CustomerRepo.FindCustomer(_customerSearch))
             {
                 matchingCustomers.Add(customer);
             }

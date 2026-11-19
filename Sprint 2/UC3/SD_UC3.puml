@@ -24,7 +24,7 @@ title __UC3: Se kundeoplysninger__
 participant ":ViewCustomersViewModel" as vm
 participant ":CustomerRepository" as repo
 
-[o-> vm : «create» ViewCustomersViewModel(customerRepository)
+[o-> vm : ViewCustomersViewModel(customerRepository)
 activate vm
 
 vm -> repo : CustomerList
