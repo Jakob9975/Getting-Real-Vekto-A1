@@ -7,9 +7,9 @@ using WPFVekto.Models;
 
 namespace WPFVekto.ViewModels
 {
-    public class AddCustomerViewModel(CustomerRepository customerRepo) : INotifyPropertyChanged
+    public class AddCustomerViewModel : INotifyPropertyChanged
     {
-        private CustomerRepository customerRepo = customerRepo;
+        private CustomerRepository customerRepo;
         public event PropertyChangedEventHandler? PropertyChanged;
 
         private string statusFieldContent = "";
@@ -114,6 +114,11 @@ namespace WPFVekto.ViewModels
         private string NormalizePhoneNumber(string phoneNumber)
         {
             return phoneNumber.Replace(" ", "");
+        }
+
+        public void SetRepository(CustomerRepository customerRepository)
+        {
+            customerRepo = customerRepository;
         }
 
         // VIEW LOGIC

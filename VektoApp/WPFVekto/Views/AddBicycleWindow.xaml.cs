@@ -10,18 +10,18 @@ namespace WPFVekto
     public partial class AddBicycleWindow : Window
     {
 
-        AddBicycleViewModel mvm;
+        public AddBicycleViewModel AddBicycleViewModel;
 
-        public AddBicycleWindow(CustomerRepository customerRepository, BicycleRepository bicycleRepository)
+        public AddBicycleWindow()
         {
             InitializeComponent();
-            mvm = new AddBicycleViewModel(customerRepository, bicycleRepository);
-            DataContext = mvm;
+            AddBicycleViewModel = new AddBicycleViewModel();
+            DataContext = AddBicycleViewModel;
         }
 
         private void saveBtn_Click(object sender, RoutedEventArgs e)
         {
-            mvm.Save();
+            AddBicycleViewModel.Save();
             Close();
             MessageBox.Show("Kunden er gemt!", "Gemt", MessageBoxButton.OK, MessageBoxImage.None);
             

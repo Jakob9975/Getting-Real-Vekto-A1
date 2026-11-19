@@ -1,5 +1,4 @@
 ﻿using System.Windows;
-using WPFVekto.Models;
 using WPFVekto.ViewModels;
 
 namespace WPFVekto.Views
@@ -9,18 +8,17 @@ namespace WPFVekto.Views
     /// </summary>
     public partial class AddCustomerWindow : Window
     {
-        private AddCustomerViewModel viewModel;
+        public AddCustomerViewModel AddCustomerViewModel = new();
 
-        public AddCustomerWindow(CustomerRepository customerRepository)
+        public AddCustomerWindow()
         {
             InitializeComponent();
-            viewModel = new AddCustomerViewModel(customerRepository);
-            DataContext = viewModel;
+            DataContext = AddCustomerViewModel;
         }
 
         private void saveBtn_Click(object sender, RoutedEventArgs e)
         {
-            viewModel.EnterCustomerDetails(viewModel.TextBoxName, viewModel.TextBoxPhone);
+            AddCustomerViewModel.EnterCustomerDetails(AddCustomerViewModel.TextBoxName, AddCustomerViewModel.TextBoxPhone);
             Close();
             MessageBox.Show("Kunden er gemt!", "Gemt", MessageBoxButton.OK, MessageBoxImage.None);
         }

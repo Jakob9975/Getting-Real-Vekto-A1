@@ -22,7 +22,8 @@ namespace WPFVekto
 
         private void addCustomerBtn_Click(object sender, RoutedEventArgs e)
         {
-            AddCustomerWindow window = new(mainViewModel.CustomerRepo);
+            AddCustomerWindow window = new();
+            window.AddCustomerViewModel.SetRepository(mainViewModel.CustomerRepo);
 
             window.ShowDialog();
           
@@ -30,7 +31,8 @@ namespace WPFVekto
 
         private void addBicycleBtn_Click(object sender, RoutedEventArgs e)
         {
-            AddBicycleWindow window = new(mainViewModel.CustomerRepo, mainViewModel.BicycleRepo);
+            AddBicycleWindow window = new();
+            window.AddBicycleViewModel.SetRepository(mainViewModel.CustomerRepo, mainViewModel.BicycleRepo);
 
             window.ShowDialog();
            
@@ -38,7 +40,8 @@ namespace WPFVekto
 
         private void viewCustomerButton_Click(object sender, RoutedEventArgs e)
         {
-            ViewCustomersWindow window = new(mainViewModel.CustomerRepo);
+            ViewCustomersWindow window = new();
+            window.ViewCustomersViewModel.SetRepository(mainViewModel.CustomerRepo);
 
             window.ShowDialog();
 

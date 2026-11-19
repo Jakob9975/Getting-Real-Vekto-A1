@@ -1,5 +1,4 @@
 ﻿using System.Windows;
-using WPFVekto.Models;
 using WPFVekto.ViewModels;
 
 namespace WPFVekto.Views
@@ -9,21 +8,19 @@ namespace WPFVekto.Views
     /// </summary>
     public partial class ViewCustomersWindow : Window
     {
-        private ViewCustomersViewModel viewModel;
-        private CustomerRepository customerRepository;
+        public ViewCustomersViewModel ViewCustomersViewModel;
 
-        public ViewCustomersWindow(CustomerRepository customerRepository)
+        public ViewCustomersWindow()
         {
             InitializeComponent();
-
-            this.customerRepository = customerRepository;
-            viewModel = new ViewCustomersViewModel(customerRepository);
-            DataContext = viewModel;
+            ViewCustomersViewModel = new ViewCustomersViewModel();
+            DataContext = ViewCustomersViewModel;
         }
 
         private void addCustomerButton_Click(object sender, RoutedEventArgs e)
         {
-            AddCustomerWindow window = new(customerRepository);
+            AddCustomerWindow window = new();
+            window.AddCustomerViewModel.SetRepository(ViewCustomersViewModel.CustomerRepo);
 
             if (window.ShowDialog() == false)
             {

@@ -56,17 +56,6 @@ namespace WPFVekto.ViewModels
             }
         }
 
-        public AddBicycleViewModel(CustomerRepository customerRepo, BicycleRepository bicycleRepo)
-        {
-            this.customerRepo = customerRepo;
-            this.bicycleRepo = bicycleRepo;
-
-            foreach (Customer customer in customerRepo.CustomerList)
-            {
-                Customers.Add(customer);
-            }
-        }
-
         private Customer? selectedCustomer;
         public Customer? SelectedCustomer
         {
@@ -132,6 +121,17 @@ namespace WPFVekto.ViewModels
             if (CanSave)
             {
                 bicycleRepo.CreateBicycle(bicycle);
+            }
+        }
+
+        public void SetRepository(CustomerRepository customerRepository, BicycleRepository bicycleRepository)
+        {
+            customerRepo = customerRepository;
+            bicycleRepo = bicycleRepository;
+
+            foreach (Customer customer in customerRepo.CustomerList)
+            {
+                Customers.Add(customer);
             }
         }
     }
