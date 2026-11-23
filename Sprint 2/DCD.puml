@@ -1,0 +1,285 @@
+@startuml
+
+hide stereotypes
+hide circle
+hide empty members
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam roundCorner 0
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+skinparam class {
+    BackgroundColor white
+    BorderColor black
+    FontColor black
+    RoundCorner 0
+}
+
+skinparam ArrowColor black
+
+package View {
+
+    class MainWindow {
+        - mainViewModel : MainViewModel
+        ---
+        + MainWindow()
+        - viewCustomersButton_Click(sender : object, e : RoutedEventArgs) : void
+        - addBicycleBtn_Click(sender : object, e : RoutedEventArgs) : void
+    }
+
+    class ViewCustomersWindow {
+        - viewModel : ViewCustomersViewModel
+        ---
+        + ViewCustomersWindow(customerRepository : CustomerRepository)
+        - addCustomerButton_Click(sender : object, e : RoutedEventArgs) : void
+    }
+
+    class AddCustomerWindow {
+        - viewModel : AddCustomerViewModel
+        ---
+        + AddCustomerWindow(customerRepository : CustomerRepository)
+        - saveButton_Click(sender : object, e : RoutedEventArgs) : void
+    }
+
+    class EditCustomerWindow {
+        - viewModel : AddCustomerViewModel
+        ---
+        + EditCustomerWindow(customerRepository : CustomerRepository, customer : Customer)
+    }
+
+    class AddBicycleWindow {
+        - mvm : AddBicycleViewModel
+        ---
+        + AddBicycleWindow(customerRepository : CustomerRepository, bicycleRepository : BicycleRepository)
+        - saveButton_Click(sender : object, e : RoutedEventArgs) : void
+    }
+
+    ' UC8
+    class AddRepairOrderWindow {
+        - viewModel : AddRepairOrderViewModel
+        ---
+        + AddRepairOrderWindow(viewModel : AddRepairOrderViewModel)
+        - addCustomerBtn_Click(sender : object, e : RoutedEventArgs) : void
+        - addBicycleBtn_Click(sender : object, e : RoutedEventArgs) : void
+        - saveBtn_Click(sender : object, e : RoutedEventArgs) : void
+    }
+}
+
+package ViewModel {
+
+    class "//ViewModelBase//" as ViewModelBase {
+        # OnPropertyChanged(propertyName : string = null) : void
+    }
+
+    class MainViewModel {
+        - customerRepo : CustomerRepository
+        - bicycleRepo : BicycleRepository
+        + CustomerRepo : CustomerRepository
+        + BicycleRepo : BicycleRepository
+        + Bicycles : ObservableCollection<Bicycle> {readOnly}
+        ---
+        + MainViewModel()
+    }
+
+    class ViewCustomersViewModel {
+        + CustomerRepo : CustomerRepository {readOnly}
+        + Customers : ObservableCollection<Customer> {readOnly}
+        + SelectedCustomer : Customer
+        + SelectedCustomerName : string
+        + SelectedCustomerPhone : string
+        + CustomerSearch : string
+        ---
+        + ViewCustomersViewModel(customerRepo : CustomerRepository)
+        - FilterCustomers() : void
+    }
+
+    class AddCustomerViewModel {
+        - customerRepo : CustomerRepository
+        + StatusFieldContent : string
+        + StatusFieldPhoneContent : string
+        + TextBoxName : string
+        + TextBoxPhone : string
+        + CanSave : bool
+        ---
+        + AddCustomerViewModel(customerRepo : CustomerRepository)
+        + EnterCustomerDetails(name : string, phoneNumber : string) : bool
+        + IsPhoneNumberAvailable(phoneNumber : string) : bool
+        + IsValidPhoneNumber(phoneNumber : string) : bool
+        + AllowSaving(name : string, phoneNumber : string) : bool
+        - NormalizePhoneNumber(phoneNumber : string) : string
+        - UpdatePhoneStatus() : void
+        - RefreshCanSave() : void
+    }
+
+    class EditCustomerViewModel {
+        - customerRepo : CustomerRepository
+        - originalCustomer : Customer
+        + StatusFieldContent : string
+        + StatusFieldPhoneContent : string
+        + TextBoxName : string
+        + TextBoxPhone : string
+        + CanSave : bool
+        ---
+        + EditCustomerViewModel(customerRepo : CustomerRepository, customer : Customer)
+        + EnterCustomerDetails(name : string, phoneNumber : string) : bool
+        + IsPhoneNumberAvailable(phoneNumber : string) : bool
+        + IsValidPhoneNumber(phoneNumber : string) : bool
+        + AllowSaving(name : string, phoneNumber : string) : bool
+        - NormalizePhoneNumber(phoneNumber : string) : string
+        - UpdatePhoneStatus() : void
+        - RefreshCanSave() : void
+    }
+
+    class AddBicycleViewModel {
+        - customerRepo : CustomerRepository
+        - bicycleRepo : BicycleRepository
+        - bicycle : Bicycle
+        + Customers : ObservableCollection<Customer> {readOnly}
+        + Make : string
+        + Model : string
+        + Owner : Customer
+        + SelectedCustomer : Customer?
+        + CanSave : bool {private set}
+        + CustomerSearch : string
+        ---
+        + AddBicycleViewModel(customerRepo : CustomerRepository, bicycleRepo : BicycleRepository)
+        + AllowSaving() : bool
+        + Save() : void
+        - FilterCustomers() : void
+    }
+
+    ' UC8
+    class AddRepairOrderViewModel {
+        + CustomerSearch : string
+        + Customers : ObservableCollection<Customer> {readOnly}
+        + SelectedCustomer : Customer?
+        + Bicycles : ObservableCollection<Bicycle> {readOnly}
+        + SelectedBicycle : Bicycle?
+        + Description : string
+        + PlannedCompletionDate : DateTime?
+        + CanSave : bool {readOnly}
+        ---
+        - FilterCustomers() : void
+        - LoadBicyclesForSelectedCustomer() : void
+        + Save() : RepairOrder?
+    }
+
+    interface INotifyPropertyChanged
+}
+
+package Model {
+
+
+
+    class CustomerRepository {
+        + CustomerList : List<Customer> {readOnly}
+        ---
+        + CustomerRepository()
+        + PhoneNumberExists(phoneNumber : string) : bool
+        + CreateCustomer(name : string, phoneNumber : string) : void
+        + FindByPhoneNumber(phoneNumber : string) : List<Customer>
+    }
+
+    class BicycleRepository {
+        + BicycleList : ObservableCollection<Bicycle> {readOnly}
+        ---
+        + BicycleRepository()
+        + CreateBicycle(bicycle : Bicycle) : void
+        + GetBicyclesByCustomer(customer : Customer) : ObservableCollection<Bicycle>
+    }
+
+    class Customer {
+        + Name : string {readOnly}
+        + PhoneNumber : string {readOnly}
+        ---
+        + Customer(name : string, phoneNumber : string)
+        + ToString() : string
+    }
+
+    class Bicycle {
+        + Make : string
+        + Model : string
+        + Owner : Customer
+        ---
+        + Bicycle(make : string = null, model : string = null, owner : Customer = null)
+        + ToString() : string
+    }
+
+    ' UC8
+    class RepairOrder {
+        + OrderId : string {readOnly}
+        + Description : string
+        + CreatedAt : DateTime {readOnly}
+        + PlannedCompletionDate : DateTime?
+        + Status : string
+    }
+
+    class RepairOrderRepository {
+        + Save(order : RepairOrder) : void
+    }
+}
+
+' VIEW RELATIONSHIPS
+
+MainWindow --> "1" MainViewModel
+MainWindow ..> ViewCustomersWindow
+MainWindow ..> AddCustomerWindow
+MainWindow ..> AddBicycleWindow
+
+ViewCustomersWindow --> "1" ViewCustomersViewModel
+ViewCustomersWindow ..> AddCustomerWindow
+AddCustomerWindow --> "1" AddCustomerViewModel
+EditCustomerWindow --> "1" EditCustomerViewModel
+AddBicycleWindow --> "1" AddBicycleViewModel
+
+' VIEWMODEL RELATIONSHIPS
+
+MainViewModel ---> "1" CustomerRepository
+MainViewModel ---> "1" BicycleRepository
+
+ViewCustomersViewModel ---> "1" CustomerRepository
+AddCustomerViewModel ---> "1" CustomerRepository
+EditCustomerViewModel ---> "1" CustomerRepository
+
+AddBicycleViewModel ---> "1" CustomerRepository
+AddBicycleViewModel ---> "1" BicycleRepository
+AddBicycleViewModel ---> "1" Bicycle
+
+' MODEL RELATIONSHIPS
+
+CustomerRepository "1" --> "0..*" Customer
+BicycleRepository "1" --> "0..*" Bicycle
+Bicycle --> "0..1" Customer
+
+' INTERFACE REALIZATION
+
+ViewModelBase ..|> INotifyPropertyChanged
+
+' BASE CLASS RELATIONSHIPS
+ViewModelBase <|-- MainViewModel
+ViewModelBase <|-- ViewCustomersViewModel
+ViewModelBase <|-- AddCustomerViewModel
+ViewModelBase <|-- EditCustomerViewModel
+ViewModelBase <|-- AddBicycleViewModel
+ViewModelBase <|-- AddRepairOrderViewModel
+
+' UC8 RELATIONSHIPS
+
+MainWindow ..> AddRepairOrderWindow
+AddRepairOrderWindow --> "1" AddRepairOrderViewModel
+AddRepairOrderWindow ..> AddCustomerWindow
+AddRepairOrderWindow ..> AddBicycleWindow
+
+AddRepairOrderViewModel --> "1" CustomerRepository
+AddRepairOrderViewModel --> "1" BicycleRepository
+AddRepairOrderViewModel --> "1" RepairOrderRepository
+AddRepairOrderViewModel ..> RepairOrder
+
+RepairOrder "0..*" --> "1" Bicycle
+RepairOrderRepository ..> RepairOrder
+
+
+@enduml
