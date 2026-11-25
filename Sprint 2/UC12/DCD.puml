@@ -1,0 +1,97 @@
+@startuml
+
+hide stereotypes
+hide circle
+hide empty members
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam roundCorner 0
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+skinparam class {
+    BackgroundColor white
+    BorderColor black
+    FontColor black
+    RoundCorner 0
+}
+
+skinparam ArrowColor black
+
+package Model {
+
+    interface IPersistence {
+        + Save(path : string) : void
+        + Load(path : string) : void
+    }
+
+    class CustomerRepository {
+        + CustomerList : List<Customer> {readOnly}
+        ---
+        + CustomerRepository()
+        + PhoneNumberExists(phoneNumber : string) : bool
+        + CreateCustomer(name : string, phoneNumber : string) : void
+        + FindByPhoneNumber(phoneNumber : string) : List<Customer>
+    }
+
+    class BicycleRepository {
+        + BicycleList : ObservableCollection<Bicycle> {readOnly}
+        ---
+        + BicycleRepository()
+        + CreateBicycle(bicycle : Bicycle) : void
+        + GetBicyclesByCustomer(customer : Customer) : ObservableCollection<Bicycle>
+    }
+
+    class RepairOrderRepository {
+        + RepairOrderList : List<RepairOrder> {readOnly}
+        ---
+        + RepairOrderRepository()
+        + CreateRepairOrder(order : RepairOrder) : void
+    }
+
+    class Customer {
+        + Id : string {readOnly}
+        + Name : string {readOnly}
+        + PhoneNumber : string {readOnly}
+        ---
+        + Customer(id : string, name : string, phoneNumber : string)
+        + ToString() : string
+    }
+
+    class Bicycle {
+        + Id : string {readOnly}
+        + Make : string
+        + Model : string
+        ---
+        + Bicycle(id : string, make : string, model : string)
+        + ToString() : string
+    }
+
+    class RepairOrder {
+        + OrderId : string {readOnly}
+        + CustomerId : string {readOnly}
+        + BicycleId : string {readOnly}
+        + Description : string
+        + Date : DateTime {readOnly}
+        + Status : string
+        ---
+        + RepairOrder(orderId : string, customerId : string,
+          bicycleId : string, description : string,
+          date : DateTime, status : string)
+    }
+}
+
+IPersistence <|.. CustomerRepository
+IPersistence <|.. BicycleRepository
+IPersistence <|.. RepairOrderRepository
+
+CustomerRepository "1" --> "0..*" Customer
+BicycleRepository "1" --> "0..*" Bicycle
+RepairOrderRepository "1" --> "0..*" RepairOrder
+
+RepairOrder ..> Customer : CustomerId
+RepairOrder ..> Bicycle : BicycleId
+
+@enduml
