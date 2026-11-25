@@ -6,7 +6,7 @@ namespace WPFVekto.Models
 {
     internal interface IPersistence
     {
-        public void Save(string path);
-        public void Load(string path);
+        public void SaveToFile(string path);
+        public void LoadFromFile(string path);
     }
 }
