@@ -6,14 +6,16 @@ namespace WPFVekto.Models
 {
     public class Bicycle
     {
+        public int Id { get; }
         public string Make { get; set; }
 
         public string Model { get; set; }
 
         public Customer Owner { get; set; }
 
-        public Bicycle(string make = null, string model = null, Customer owner = null)
+        public Bicycle(int id, string make = null, string model = null, Customer owner = null)
         {
+            Id = id;
             Make = make;
             Model = model;
             Owner = owner;
