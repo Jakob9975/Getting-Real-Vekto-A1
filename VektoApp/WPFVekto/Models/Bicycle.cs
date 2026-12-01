@@ -6,6 +6,7 @@ namespace WPFVekto.Models
 {
     public class Bicycle
     {
+        private static int _tempID = 1;
         public int Id { get; }
         public string Make { get; set; }
 
@@ -13,7 +14,18 @@ namespace WPFVekto.Models
 
         public Customer Owner { get; set; }
 
-        public Bicycle(int id, string make = null, string model = null, Customer owner = null)
+        public Bicycle(string make = null, string model = null, Customer owner = null)
+            : this(ref _tempID, make, model, owner)
+        {
+            _tempID += 1;
+        }
+
+        public Bicycle(int id, string make = null, string model = null)
+            : this(ref id, make, model, null)
+        {
+        }
+
+        public Bicycle(ref int id, string make = null, string model = null, Customer owner = null)
         {
             Id = id;
             Make = make;

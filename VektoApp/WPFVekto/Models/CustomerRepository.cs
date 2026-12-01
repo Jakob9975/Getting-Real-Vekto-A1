@@ -5,7 +5,7 @@ namespace WPFVekto.Models
 {
     public class CustomerRepository : IPersistence
     {
-        private int _customerCount = 0;
+        private int _nextCustomerId = 1;
 
         public ObservableCollection<Customer> CustomerList { get; }
 
@@ -16,25 +16,31 @@ namespace WPFVekto.Models
 
         public void CreateCustomer(string name, string phoneNumber)
         {
-            _customerCount += 1;
-            CustomerList.Add(new Customer(_customerCount ,name, phoneNumber.Replace(" ", "")));
+            CustomerList.Add(new Customer(_nextCustomerId ,name, phoneNumber.Replace(" ", "")));
+            _nextCustomerId += 1;
         }
 
         public void SaveToFile(string path)
         {
-            using (StreamWriter writer = new StreamWriter(path))
+            // Write the complete data to a temporary file first.
+            string tempPath = path + ".tmp";
+
+            using (StreamWriter writer = new StreamWriter(tempPath))
             {
                 foreach (Customer customer in CustomerList)
                 {
                     writer.WriteLine($"{customer.Id};{customer.Name};{customer.PhoneNumber}");
                 }
             }
+
+            // Replace the original only after writing the temporary file succeeds.
+            File.Move(tempPath, path, overwrite: true);
         }
 
         public void LoadFromFile(string path)
         {
             CustomerList.Clear();
-            _customerCount = 0;
+            _nextCustomerId = 1;
 
             // The file may not exist the first time the program starts.
             if (!File.Exists(path))
@@ -56,9 +62,9 @@ namespace WPFVekto.Models
 
                     CustomerList.Add(new Customer(id, name, phoneNumber));
 
-                    if (id > _customerCount)
+                    if (id > _nextCustomerId)
                     {
-                        _customerCount = id;
+                        _nextCustomerId = id + 1;
                     }
                 }
             }

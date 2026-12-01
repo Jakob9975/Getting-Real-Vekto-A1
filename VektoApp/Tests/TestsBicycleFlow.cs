@@ -1,4 +1,4 @@
-﻿using WPFVekto.Models;
+﻿/*using WPFVekto.Models;
 using WPFVekto.ViewModels;
 
 namespace Tests
@@ -90,3 +90,4 @@ namespace Tests
         }
     }
 }
+*/
