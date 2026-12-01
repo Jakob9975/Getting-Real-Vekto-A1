@@ -1,0 +1,115 @@
+@startuml
+
+hide stereotypes
+hide circle
+hide empty members
+
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam roundCorner 0
+skinparam packageStyle rectangle
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+skinparam class {
+    BackgroundColor white
+    BorderColor black
+    FontColor black
+    RoundCorner 0
+}
+
+skinparam ArrowColor black
+
+package Model {
+
+    interface "<<interface>>\nIPersistence" as IPersistence {
+        + SaveToFile(path : string) : void
+        + LoadFromFile(path : string) : void
+    }
+
+    class CustomerRepository {
+        - _customerList : List<Customer>
+        - _customerCount: integer
+        ---
+        + CustomerRepository()
+        + GetAllCustomers() : List<Customer>
+        + PhoneNumberExists(phoneNumber : string) : bool
+        + CreateCustomer(name : string, phoneNumber : string) : void
+        + UpdateCustomer(customer : Customer, name : string, phoneNumber : string) : void
+        + DeleteCustomer(customer : Customer) : void
+        + FindByPhoneNumber(phoneNumber : string) : List<Customer>
+    }
+
+    class BicycleRepository {
+        - _bicycleList : List<Bicycle>
+        - _nextBicycleId: integer
+        ---
+        + BicycleRepository()
+        + GetAllBicycles() : List<Bicycle>
+        + CreateBicycle(bicycle : Bicycle) : void
+        + UpdateBicycle(bicycle : Bicycle, make : string, model : string) : void
+        + DeleteBicycle(bicycle : Bicycle) : void
+    }
+
+    class RepairOrderRepository {
+        - _repairOrderList : List<RepairOrder> {readOnly}
+        ---
+        + RepairOrderRepository()
+        + GetAllRepairOrders() : List<RepairOrder>
+        + CreateRepairOrder(customerId : integer, bicycleId : integer,
+          description : string, date : DateTime, status : RepairOrderStatus) : void
+        + UpdateRepairOrder(order : RepairOrder, description : string,
+          status : RepairOrderStatus) : void
+        + DeleteRepairOrder(order : RepairOrder) : void
+    }
+
+    class Customer {
+        + Id : string {readOnly}
+        + Name : string {readOnly}
+        + PhoneNumber : string {readOnly}
+        ---
+        + Customer(id : string, name : string, phoneNumber : string)
+        + ToString() : string
+    }
+
+    class Bicycle {
+        + Id : string {readOnly}
+        + Make : string
+        + Model : string
+        ---
+        + Bicycle(id : string, make : string, model : string)
+        + ToString() : string
+    }
+
+    enum "<<enumeration>>\nRepairOrderStatus" as RepairOrderStatus {
+        Pending
+        InProgress
+        Completed
+    }
+
+    class RepairOrder {
+        + OrderId : integer {readOnly}
+        + CustomerId : integer {readOnly}
+        + BicycleId : integer {readOnly}
+        + Description : string
+        + Date : DateTime {readOnly}
+        + Status : RepairOrderStatus
+        ---
+        + RepairOrder(customerId : integer, bicycleId : integer, description : string,
+          date : DateTime, status : RepairOrderStatus)
+    }
+}
+
+IPersistence <|.. CustomerRepository
+IPersistence <|.. BicycleRepository
+IPersistence <|.. RepairOrderRepository
+
+CustomerRepository "1" --> "0..*" Customer
+BicycleRepository "1" --> "0..*" Bicycle
+RepairOrderRepository "1" --> "0..*" RepairOrder
+
+RepairOrder ..> Customer
+RepairOrder ..> Bicycle
+RepairOrder ..> RepairOrderStatus
+
+@enduml
