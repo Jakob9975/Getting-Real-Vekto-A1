@@ -5,9 +5,9 @@ namespace WPFVekto.Views
 {
     public partial class EditBicycleWindow : Window
     {
-        private BicycleEditorViewModel _viewModel;
+        private EditBicycleViewModel _viewModel;
 
-        public EditBicycleWindow(BicycleEditorViewModel viewModel)
+        public EditBicycleWindow(EditBicycleViewModel viewModel)
         {
             InitializeComponent();
             _viewModel = viewModel;

@@ -14,7 +14,7 @@ namespace WPFVekto.ViewModels
         public ICommand EditCustomerCommand { get; } = new EditCustomerCommand();
         public ICommand DeleteCustomerCommand { get; } = new DeleteCustomerCommand();
 
-        public event Action<CustomerEditorViewModel>? CustomerEditorRequested;
+        public event Action<EditCustomerViewModel>? CustomerEditorRequested;
 
         public ViewCustomersViewModel(CustomerRepository customerRepo)
         {
@@ -22,14 +22,14 @@ namespace WPFVekto.ViewModels
             CustomerList = new CustomerListViewModel(customerRepo);
         }
 
-        public CustomerEditorViewModel CreateCustomerEditorViewModel(CustomerItemViewModel? customerItem = null)
+        public EditCustomerViewModel CreateCustomerEditorViewModel(CustomerItemViewModel? customerItem = null)
         {
             if (customerItem == null)
             {
-                return new CustomerEditorViewModel(_customerRepo);
+                return new EditCustomerViewModel(_customerRepo);
             }
 
-            CustomerEditorViewModel editor = new CustomerEditorViewModel(_customerRepo, customerItem.Customer);
+            EditCustomerViewModel editor = new EditCustomerViewModel(_customerRepo, customerItem.Customer);
 
             editor.Saved += customerItem.Refresh;
 
@@ -38,7 +38,7 @@ namespace WPFVekto.ViewModels
 
         public void OpenCustomerEditor(CustomerItemViewModel? customerItem = null)
         {
-            CustomerEditorViewModel editor = CreateCustomerEditorViewModel(customerItem);
+            EditCustomerViewModel editor = CreateCustomerEditorViewModel(customerItem);
 
             if (CustomerEditorRequested != null)
             {

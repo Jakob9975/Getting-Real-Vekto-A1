@@ -16,7 +16,7 @@ namespace WPFVekto.ViewModels
         public ICommand EditBicycleCommand { get; } = new EditBicycleCommand();
         public ICommand DeleteBicycleCommand { get; } = new DeleteBicycleCommand();
 
-        public event Action<BicycleEditorViewModel>? BicycleEditorRequested;
+        public event Action<EditBicycleViewModel>? BicycleEditorRequested;
 
         public ViewBicyclesViewModel(BicycleRepository bicycleRepo, CustomerRepository customerRepo)
         {
@@ -25,14 +25,14 @@ namespace WPFVekto.ViewModels
             BicycleList = new BicycleListViewModel(bicycleRepo);
         }
 
-        public BicycleEditorViewModel CreateBicycleEditorViewModel(BicycleItemViewModel? bicycleItem = null)
+        public EditBicycleViewModel CreateBicycleEditorViewModel(BicycleItemViewModel? bicycleItem = null)
         {
             if (bicycleItem == null)
             {
-                return new BicycleEditorViewModel(_bicycleRepo, _customerRepo);
+                return new EditBicycleViewModel(_bicycleRepo, _customerRepo);
             }
 
-            BicycleEditorViewModel editor = new BicycleEditorViewModel(_bicycleRepo, _customerRepo, bicycleItem.Bicycle);
+            EditBicycleViewModel editor = new EditBicycleViewModel(_bicycleRepo, _customerRepo, bicycleItem.Bicycle);
 
             editor.Saved += bicycleItem.Refresh;
 
@@ -41,7 +41,7 @@ namespace WPFVekto.ViewModels
 
         public void OpenBicycleEditor(BicycleItemViewModel? bicycleItem = null)
         {
-            BicycleEditorViewModel editor = CreateBicycleEditorViewModel(bicycleItem);
+            EditBicycleViewModel editor = CreateBicycleEditorViewModel(bicycleItem);
 
             if (BicycleEditorRequested != null)
             {

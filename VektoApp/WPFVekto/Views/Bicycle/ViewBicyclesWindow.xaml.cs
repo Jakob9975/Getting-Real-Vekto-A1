@@ -16,7 +16,7 @@ namespace WPFVekto.Views
             _viewModel.BicycleEditorRequested += OpenBicycleEditor;
         }
 
-        private void OpenBicycleEditor(BicycleEditorViewModel editor)
+        private void OpenBicycleEditor(EditBicycleViewModel editor)
         {
             Window window;
             if (editor.IsEditing)

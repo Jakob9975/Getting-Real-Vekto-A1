@@ -5,9 +5,9 @@ namespace WPFVekto.Views
 {
     public partial class AddCustomerWindow : Window
     {
-        private CustomerEditorViewModel _viewModel;
+        private EditCustomerViewModel _viewModel;
 
-        public AddCustomerWindow(CustomerEditorViewModel viewModel)
+        public AddCustomerWindow(EditCustomerViewModel viewModel)
         {
             InitializeComponent();
             _viewModel = viewModel;

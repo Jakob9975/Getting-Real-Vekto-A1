@@ -16,7 +16,7 @@ namespace WPFVekto.Views
             _viewModel.CustomerEditorRequested += OpenCustomerEditor;
         }
 
-        private void OpenCustomerEditor(CustomerEditorViewModel editor)
+        private void OpenCustomerEditor(EditCustomerViewModel editor)
         {
             Window window;
             if (editor.IsEditing)

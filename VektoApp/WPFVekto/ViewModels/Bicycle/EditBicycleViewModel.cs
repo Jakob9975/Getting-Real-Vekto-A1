@@ -5,7 +5,7 @@ using WPFVekto.Models;
 
 namespace WPFVekto.ViewModels
 {
-    public class BicycleEditorViewModel : ViewModelBase
+    public class EditBicycleViewModel : ViewModelBase
     {
         private BicycleRepository _bicycleRepo;
         private Bicycle? _originalBicycle;
@@ -67,7 +67,7 @@ namespace WPFVekto.ViewModels
 
         public event Action? Saved;
 
-        public BicycleEditorViewModel(BicycleRepository bicycleRepo, CustomerRepository customerRepo, Bicycle? bicycle = null)
+        public EditBicycleViewModel(BicycleRepository bicycleRepo, CustomerRepository customerRepo, Bicycle? bicycle = null)
         {
             _bicycleRepo = bicycleRepo;
             _originalBicycle = bicycle;

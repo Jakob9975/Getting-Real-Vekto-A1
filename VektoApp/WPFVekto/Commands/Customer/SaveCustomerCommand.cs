@@ -13,7 +13,7 @@ namespace WPFVekto.Commands
 
         public bool CanExecute(object? parameter)
         {
-            if (parameter is CustomerEditorViewModel vm)
+            if (parameter is EditCustomerViewModel vm)
             {
                 return vm.CanSave;
             }
@@ -22,7 +22,7 @@ namespace WPFVekto.Commands
 
         public void Execute(object? parameter)
         {
-            if (parameter is CustomerEditorViewModel vm)
+            if (parameter is EditCustomerViewModel vm)
             {
                 vm.Save();
             }

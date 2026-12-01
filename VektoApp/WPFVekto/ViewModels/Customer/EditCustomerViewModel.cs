@@ -4,7 +4,7 @@ using WPFVekto.Models;
 
 namespace WPFVekto.ViewModels
 {
-    public class CustomerEditorViewModel : ViewModelBase
+    public class EditCustomerViewModel : ViewModelBase
     {
         private CustomerRepository _customerRepo;
         private Customer? _originalCustomer;
@@ -64,7 +64,7 @@ namespace WPFVekto.ViewModels
 
         public event Action? Saved;
 
-        public CustomerEditorViewModel(CustomerRepository customerRepo, Customer? customer = null)
+        public EditCustomerViewModel(CustomerRepository customerRepo, Customer? customer = null)
         {
             _customerRepo = customerRepo;
             _originalCustomer = customer;

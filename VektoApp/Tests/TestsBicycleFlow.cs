@@ -13,7 +13,7 @@ namespace Tests
             customerRepo.CreateCustomer("Anna", "12345678");
             Customer owner = customerRepo.CustomerList[0];
             BicycleRepository bicycleRepo = new();
-            BicycleEditorViewModel viewModel = new(bicycleRepo, customerRepo);
+            EditBicycleViewModel viewModel = new(bicycleRepo, customerRepo);
 
             viewModel.Make = "Trek";
             viewModel.Model = "FX 3";
@@ -33,7 +33,7 @@ namespace Tests
             CustomerRepository customerRepo = new();
             customerRepo.CreateCustomer("Anna", "12345678");
             BicycleRepository bicycleRepo = new();
-            BicycleEditorViewModel viewModel = new(bicycleRepo, customerRepo);
+            EditBicycleViewModel viewModel = new(bicycleRepo, customerRepo);
 
             viewModel.Make = "Trek";
             viewModel.Model = "FX 3";
@@ -51,7 +51,7 @@ namespace Tests
             CustomerRepository customerRepo = new();
             customerRepo.CreateCustomer("Anna", "12345678");
             customerRepo.CreateCustomer("Bo", "87654321");
-            BicycleEditorViewModel viewModel = new(new BicycleRepository(), customerRepo);
+            EditBicycleViewModel viewModel = new(new BicycleRepository(), customerRepo);
 
             viewModel.CustomerList.CustomerSearch = "ann";
 
@@ -65,7 +65,7 @@ namespace Tests
             MainViewModel mainViewModel = new();
             mainViewModel.CustomerRepo.CreateCustomer("Anna", "12345678");
             ViewBicyclesViewModel viewBicycles = mainViewModel.CreateViewBicyclesViewModel();
-            BicycleEditorViewModel editor = viewBicycles.CreateBicycleEditorViewModel();
+            EditBicycleViewModel editor = viewBicycles.CreateBicycleEditorViewModel();
 
             editor.Make = "Trek";
             editor.Model = "FX 3";
@@ -87,7 +87,7 @@ namespace Tests
             bicycleRepo.CreateBicycle(new Bicycle("Trek", "FX 3", customerRepo.CustomerList[0]));
             ViewBicyclesViewModel viewBicycles = new(bicycleRepo, customerRepo);
             BicycleItemViewModel row = viewBicycles.BicycleList.Bicycles[0];
-            BicycleEditorViewModel editor = viewBicycles.CreateBicycleEditorViewModel(row);
+            EditBicycleViewModel editor = viewBicycles.CreateBicycleEditorViewModel(row);
             bool canSaveAtStart = editor.CanSave;
 
             editor.Model = "FX 4";
@@ -127,7 +127,7 @@ namespace Tests
             BicycleRepository bicycleRepo = new();
             bicycleRepo.CreateBicycle(new Bicycle("Trek", "FX 3"));
             ViewBicyclesViewModel viewBicycles = new(bicycleRepo, new CustomerRepository());
-            BicycleEditorViewModel? requestedEditor = null;
+            EditBicycleViewModel? requestedEditor = null;
             viewBicycles.BicycleEditorRequested += editor => requestedEditor = editor;
             viewBicycles.BicycleList.SelectedBicycle = viewBicycles.BicycleList.Bicycles[0];
 

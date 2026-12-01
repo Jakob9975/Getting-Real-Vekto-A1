@@ -10,7 +10,7 @@ namespace Tests
         public void CreateValidCustomer()
         {
             CustomerRepository customerRepo = new();
-            CustomerEditorViewModel viewModel = new(customerRepo);
+            EditCustomerViewModel viewModel = new(customerRepo);
 
             viewModel.Name = "Anna";
             viewModel.PhoneNumber = "12 34 56 78";
@@ -30,7 +30,7 @@ namespace Tests
         public void CreateInvalidCustomer(string phoneNumber)
         {
             CustomerRepository customerRepo = new();
-            CustomerEditorViewModel viewModel = new(customerRepo);
+            EditCustomerViewModel viewModel = new(customerRepo);
 
             viewModel.Name = "Anna";
             viewModel.PhoneNumber = phoneNumber;
@@ -46,7 +46,7 @@ namespace Tests
         {
             CustomerRepository customerRepo = new();
             customerRepo.CreateCustomer("Bo", "12345678");
-            CustomerEditorViewModel viewModel = new(customerRepo);
+            EditCustomerViewModel viewModel = new(customerRepo);
 
             viewModel.Name = "Anna";
             viewModel.PhoneNumber = "12 34 56 78";
@@ -60,7 +60,7 @@ namespace Tests
         public void CanSaveBecomesTrueWithValidInput()
         {
             CustomerRepository customerRepo = new();
-            CustomerEditorViewModel viewModel = new(customerRepo);
+            EditCustomerViewModel viewModel = new(customerRepo);
 
             viewModel.Name = "Anna";
             viewModel.PhoneNumber = "12 34 56 78";
@@ -74,7 +74,7 @@ namespace Tests
         public void SaveCommandSavesAndRaisesSaved()
         {
             CustomerRepository customerRepo = new();
-            CustomerEditorViewModel viewModel = new(customerRepo);
+            EditCustomerViewModel viewModel = new(customerRepo);
             bool savedWasRaised = false;
             viewModel.Saved += () => savedWasRaised = true;
             viewModel.Name = "Anna";
@@ -93,7 +93,7 @@ namespace Tests
             customerRepo.CreateCustomer("Anna", "12345678");
             ViewCustomersViewModel viewCustomers = new(customerRepo);
             CustomerItemViewModel row = viewCustomers.CustomerList.Customers[0];
-            CustomerEditorViewModel editor = viewCustomers.CreateCustomerEditorViewModel(row);
+            EditCustomerViewModel editor = viewCustomers.CreateCustomerEditorViewModel(row);
 
             editor.Name = "Anna Hansen";
             editor.PhoneNumber = "12345678";
@@ -128,7 +128,7 @@ namespace Tests
         public void AddCommandRequestsCreateEditor()
         {
             ViewCustomersViewModel viewCustomers = new(new CustomerRepository());
-            CustomerEditorViewModel? requestedEditor = null;
+            EditCustomerViewModel? requestedEditor = null;
             viewCustomers.CustomerEditorRequested += editor => requestedEditor = editor;
 
             viewCustomers.AddCustomerCommand.Execute(viewCustomers);
