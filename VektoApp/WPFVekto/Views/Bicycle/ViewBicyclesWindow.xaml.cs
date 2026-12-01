@@ -13,9 +13,11 @@ namespace WPFVekto.Views
             _viewModel = viewModel;
             DataContext = _viewModel;
 
+            // Subscribe to the ViewModel's event so when an editor is requested via command, OpenBicycleEditor below is called with it
             _viewModel.BicycleEditorRequested += OpenBicycleEditor;
         }
 
+        // EditBicycleWindow when editing an existing bicycle, otherwise AddBicycleWindow
         private void OpenBicycleEditor(EditBicycleViewModel editor)
         {
             Window window;

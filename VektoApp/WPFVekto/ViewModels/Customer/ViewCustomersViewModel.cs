@@ -14,6 +14,7 @@ namespace WPFVekto.ViewModels
         public ICommand EditCustomerCommand { get; } = new EditCustomerCommand();
         public ICommand DeleteCustomerCommand { get; } = new DeleteCustomerCommand();
 
+        // A publisher that the related winodws subscrive to
         public event Action<EditCustomerViewModel>? CustomerEditorRequested;
 
         public ViewCustomersViewModel(CustomerRepository customerRepo)
@@ -31,16 +32,19 @@ namespace WPFVekto.ViewModels
 
             EditCustomerViewModel editor = new EditCustomerViewModel(_customerRepo, customerItem.Customer);
 
-            // Subscrive the ItemViewModel Refresh method to the VM Saved event so the information inside it gets updated on save
+            // Subscrive the ItemViewModel Refresh method to the VM Saved event so the information inside the item gets updated on save
             editor.Saved += customerItem.Refresh;
 
             return editor;
         }
 
+        // Called by AddCustomerCommand and EditCustomerCommand.
+        // Creates the editor and raises CustomerEditorRequested
         public void OpenCustomerEditor(CustomerItemViewModel? customerItem = null)
         {
             EditCustomerViewModel editor = CreateCustomerEditorViewModel(customerItem);
 
+            // Raising the event calls subscribed methods with the editor (ViewCustomersWindow.OpenCustomerEditor).
             if (CustomerEditorRequested != null)
             {
                 CustomerEditorRequested(editor);

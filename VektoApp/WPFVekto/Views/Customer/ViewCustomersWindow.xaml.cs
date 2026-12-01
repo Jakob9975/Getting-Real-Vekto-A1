@@ -13,9 +13,11 @@ namespace WPFVekto.Views
             _viewModel = viewModel;
             DataContext = _viewModel;
 
+            // Subscribe to the ViewModel's event so when an editor is requested via command, OpenCustomerEditor below is called with it
             _viewModel.CustomerEditorRequested += OpenCustomerEditor;
         }
 
+        // EditCustomerWindow when editing an existing customer, otherwise AddCustomerWindow
         private void OpenCustomerEditor(EditCustomerViewModel editor)
         {
             Window window;
