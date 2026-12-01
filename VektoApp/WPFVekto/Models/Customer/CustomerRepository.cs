@@ -32,6 +32,7 @@ namespace WPFVekto.Models
 
         public void SaveToFile(string path)
         {
+            // Write the complete data to a temporary file first.
             string tempPath = path + ".tmp";
 
             using (StreamWriter writer = new StreamWriter(tempPath))
@@ -42,6 +43,7 @@ namespace WPFVekto.Models
                 }
             }
 
+            // Replace the original only after writing the temporary file succeeds.
             File.Move(tempPath, path, overwrite: true);
         }
 
@@ -50,6 +52,7 @@ namespace WPFVekto.Models
             CustomerList.Clear();
             _nextCustomerId = 1;
 
+            // The file may not exist the first time the program starts.
             if (!File.Exists(path))
             {
                 return;

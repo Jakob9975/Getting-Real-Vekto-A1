@@ -38,11 +38,14 @@ namespace WPFVekto.ViewModels
             _customerRepo = customerRepo;
             Customers = new ObservableCollection<CustomerItemViewModel>();
 
+            // Subscribes OnCustomersChanged to CollectionChanged so whenver the Repo list is changed the method will be called so we always display the correct list items
+            // This is required since we use a ViewModel wrapper for model objects.
             _customerRepo.CustomerList.CollectionChanged += OnCustomersChanged;
 
             FilterCustomers();
         }
 
+        // Method required to work with the built-in ObservableCollection.CollectionChanged event
         private void OnCustomersChanged(object? sender, NotifyCollectionChangedEventArgs e)
         {
             FilterCustomers();

@@ -31,6 +31,7 @@ namespace WPFVekto.ViewModels
 
             EditCustomerViewModel editor = new EditCustomerViewModel(_customerRepo, customerItem.Customer);
 
+            // Subscrive the ItemViewModel Refresh method to the VM Saved event so the information inside it gets updated on save
             editor.Saved += customerItem.Refresh;
 
             return editor;

@@ -34,6 +34,7 @@ namespace WPFVekto.ViewModels
 
             EditBicycleViewModel editor = new EditBicycleViewModel(_bicycleRepo, _customerRepo, bicycleItem.Bicycle);
 
+            // Subscrive the ItemViewModel Refresh method to the VM Saved event so the information inside it gets updated on save
             editor.Saved += bicycleItem.Refresh;
 
             return editor;

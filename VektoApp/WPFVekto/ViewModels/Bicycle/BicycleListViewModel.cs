@@ -38,11 +38,14 @@ namespace WPFVekto.ViewModels
             _bicycleRepo = bicycleRepo;
             Bicycles = new ObservableCollection<BicycleItemViewModel>();
 
+            // Subscribes OnCustomersChanged to CollectionChanged so whenver the Repo list is changed the method will be called so we always display the correct list items
+            // This is required since we use a ViewModel wrapper for model objects.
             _bicycleRepo.BicycleList.CollectionChanged += OnBicyclesChanged;
 
             FilterBicycles();
         }
 
+        // Method required to work with the built-in ObservableCollection.CollectionChanged event
         private void OnBicyclesChanged(object? sender, NotifyCollectionChangedEventArgs e)
         {
             FilterBicycles();
