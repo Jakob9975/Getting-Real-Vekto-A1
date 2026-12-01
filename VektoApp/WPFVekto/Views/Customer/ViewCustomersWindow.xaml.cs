@@ -3,29 +3,33 @@ using WPFVekto.ViewModels;
 
 namespace WPFVekto.Views
 {
-    /// <summary>
-    /// Interaction logic for ViewCustomersWindow.xaml
-    /// </summary>
     public partial class ViewCustomersWindow : Window
     {
-        public ViewCustomersViewModel ViewCustomersViewModel;
+        private ViewCustomersViewModel _viewModel;
 
-        public ViewCustomersWindow()
+        public ViewCustomersWindow(ViewCustomersViewModel viewModel)
         {
             InitializeComponent();
-            ViewCustomersViewModel = new ViewCustomersViewModel();
-            DataContext = ViewCustomersViewModel;
+            _viewModel = viewModel;
+            DataContext = _viewModel;
+
+            _viewModel.CustomerEditorRequested += OpenCustomerEditor;
         }
 
-        private void addCustomerButton_Click(object sender, RoutedEventArgs e)
+        private void OpenCustomerEditor(CustomerEditorViewModel editor)
         {
-            AddCustomerWindow window = new();
-            window.AddCustomerViewModel.SetRepository(ViewCustomersViewModel.CustomerRepo);
-
-            if (window.ShowDialog() == false)
+            Window window;
+            if (editor.IsEditing)
             {
-                MessageBox.Show("Kunden er gemt!", "Gemt", MessageBoxButton.OK, MessageBoxImage.None);
+                window = new EditCustomerWindow(editor);
             }
+            else
+            {
+                window = new AddCustomerWindow(editor);
+            }
+
+            window.Owner = this;
+            window.ShowDialog();
         }
     }
 }

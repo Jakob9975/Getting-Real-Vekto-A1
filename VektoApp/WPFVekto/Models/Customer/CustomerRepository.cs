@@ -16,13 +16,22 @@ namespace WPFVekto.Models
 
         public void CreateCustomer(string name, string phoneNumber)
         {
-            CustomerList.Add(new Customer(_nextCustomerId ,name, phoneNumber.Replace(" ", "")));
+            CustomerList.Add(new Customer(_nextCustomerId, name, CustomerValidator.NormalizePhoneNumber(phoneNumber)));
             _nextCustomerId += 1;
+        }
+
+        public void UpdateCustomer(Customer customer, string name, string phoneNumber)
+        {
+            customer.UpdateDetails(name, CustomerValidator.NormalizePhoneNumber(phoneNumber));
+        }
+
+        public void DeleteCustomer(Customer customer)
+        {
+            CustomerList.Remove(customer);
         }
 
         public void SaveToFile(string path)
         {
-            // Write the complete data to a temporary file first.
             string tempPath = path + ".tmp";
 
             using (StreamWriter writer = new StreamWriter(tempPath))
@@ -33,7 +42,6 @@ namespace WPFVekto.Models
                 }
             }
 
-            // Replace the original only after writing the temporary file succeeds.
             File.Move(tempPath, path, overwrite: true);
         }
 
@@ -42,7 +50,6 @@ namespace WPFVekto.Models
             CustomerList.Clear();
             _nextCustomerId = 1;
 
-            // The file may not exist the first time the program starts.
             if (!File.Exists(path))
             {
                 return;
@@ -62,7 +69,7 @@ namespace WPFVekto.Models
 
                     CustomerList.Add(new Customer(id, name, phoneNumber));
 
-                    if (id > _nextCustomerId)
+                    if (id >= _nextCustomerId)
                     {
                         _nextCustomerId = id + 1;
                     }

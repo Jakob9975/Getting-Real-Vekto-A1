@@ -1,99 +1,57 @@
-﻿
-
-using System.Collections.ObjectModel;
-using System.ComponentModel;
+﻿using System.Windows.Input;
+using WPFVekto.Commands;
 using WPFVekto.Models;
 
 namespace WPFVekto.ViewModels
 {
-    public class ViewCustomersViewModel : INotifyPropertyChanged
+    public class ViewCustomersViewModel : ViewModelBase
     {
-        // Interface implementation
-        public event PropertyChangedEventHandler? PropertyChanged;
-        protected void OnPropertyChanged(string propertyName = null)
+        private CustomerRepository _customerRepo;
+
+        public CustomerListViewModel CustomerList { get; }
+
+        public ICommand AddCustomerCommand { get; } = new AddCustomerCommand();
+        public ICommand EditCustomerCommand { get; } = new EditCustomerCommand();
+        public ICommand DeleteCustomerCommand { get; } = new DeleteCustomerCommand();
+
+        public event Action<CustomerEditorViewModel>? CustomerEditorRequested;
+
+        public ViewCustomersViewModel(CustomerRepository customerRepo)
         {
-            if (PropertyChanged != null)
+            _customerRepo = customerRepo;
+            CustomerList = new CustomerListViewModel(customerRepo);
+        }
+
+        public CustomerEditorViewModel CreateCustomerEditorViewModel(CustomerItemViewModel? customerItem = null)
+        {
+            if (customerItem == null)
             {
-                PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
+                return new CustomerEditorViewModel(_customerRepo);
             }
+
+            CustomerEditorViewModel editor = new CustomerEditorViewModel(_customerRepo, customerItem.Customer);
+
+            editor.Saved += customerItem.Refresh;
+
+            return editor;
         }
 
-        // Fields
-        public CustomerRepository CustomerRepo { get; set; }
-
-        // Properties
-        private ObservableCollection<Customer> _customers;
-        public ObservableCollection<Customer> Customers
+        public void OpenCustomerEditor(CustomerItemViewModel? customerItem = null)
         {
-            get { return _customers; }
-            set
+            CustomerEditorViewModel editor = CreateCustomerEditorViewModel(customerItem);
+
+            if (CustomerEditorRequested != null)
             {
-                _customers = value;
-                OnPropertyChanged(nameof(Customers));
+                CustomerEditorRequested(editor);
             }
         }
 
-        public Customer SelectedCustomer 
-        { 
-            get 
-            { 
-                return _selectedCustomer;
-            }
-            
-            set 
-            { 
-                _selectedCustomer = value; 
-                OnPropertyChanged(nameof(SelectedCustomer)); 
-                OnPropertyChanged(nameof(SelectedCustomerName));  
-                OnPropertyChanged(nameof(SelectedCustomerPhoneNumber)); 
-            } 
-        }
-        private Customer _selectedCustomer;
-
-        public string SelectedCustomerName
+        public void DeleteSelectedCustomer()
         {
-            get { if (SelectedCustomer == null) return ""; return SelectedCustomer.Name; }
-        }
-        public string SelectedCustomerPhoneNumber
-        {
-            get { if (SelectedCustomer == null) return ""; return SelectedCustomer.PhoneNumber; }
-        }
-
-        private string _customerSearch = "";
-        public string CustomerSearch {
-            get { return _customerSearch; }
-            set
+            if (CustomerList.SelectedCustomer != null)
             {
-                _customerSearch = value;
-                OnPropertyChanged(nameof(CustomerSearch));
-                FilterCustomers();
+                _customerRepo.DeleteCustomer(CustomerList.SelectedCustomer.Customer);
             }
-        }
-
-        // Methods
-        public void SetRepository(CustomerRepository customerRepository)
-        {
-            CustomerRepo = customerRepository;
-
-            Customers = CustomerRepo.CustomerList;
-        }
-
-        private void FilterCustomers()
-        {
-            if (string.IsNullOrWhiteSpace(_customerSearch))
-            {
-                Customers = CustomerRepo.CustomerList;
-                return;
-            }
-
-            ObservableCollection<Customer> matchingCustomers = new();
-
-            foreach (Customer customer in CustomerRepo.FindCustomer(_customerSearch))
-            {
-                matchingCustomers.Add(customer);
-            }
-
-            Customers = matchingCustomers;
         }
     }
 }

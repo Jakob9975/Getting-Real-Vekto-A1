@@ -16,8 +16,4 @@
     <Resource Include="Files\Vetko_Logo.png" />
   </ItemGroup>
 
-  <ItemGroup>
-    <Folder Include="Commands\" />
-  </ItemGroup>
-
 </Project>

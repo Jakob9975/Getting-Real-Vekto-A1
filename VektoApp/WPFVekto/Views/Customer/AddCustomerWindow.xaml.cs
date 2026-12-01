@@ -3,24 +3,23 @@ using WPFVekto.ViewModels;
 
 namespace WPFVekto.Views
 {
-    /// <summary>
-    /// Interaction logic for AddCustomerWindow.xaml
-    /// </summary>
     public partial class AddCustomerWindow : Window
     {
-        public EditCustomerViewModel AddCustomerViewModel = new();
+        private CustomerEditorViewModel _viewModel;
 
-        public AddCustomerWindow()
+        public AddCustomerWindow(CustomerEditorViewModel viewModel)
         {
             InitializeComponent();
-            DataContext = AddCustomerViewModel;
+            _viewModel = viewModel;
+            DataContext = _viewModel;
+
+            _viewModel.Saved += OnSaved;
         }
 
-        private void saveBtn_Click(object sender, RoutedEventArgs e)
+        private void OnSaved()
         {
-            AddCustomerViewModel.EnterCustomerDetails(AddCustomerViewModel.TextBoxName, AddCustomerViewModel.TextBoxPhone);
-            Close();
             MessageBox.Show("Kunden er gemt!", "Gemt", MessageBoxButton.OK, MessageBoxImage.None);
+            Close();
         }
     }
 }

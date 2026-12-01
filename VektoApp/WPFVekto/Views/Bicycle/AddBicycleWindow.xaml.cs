@@ -1,30 +1,25 @@
 ﻿using System.Windows;
-using WPFVekto.Models;
 using WPFVekto.ViewModels;
 
-namespace WPFVekto
+namespace WPFVekto.Views
 {
-    /// <summary>
-    /// Interaction logic for AddBicycleWindow.xaml
-    /// </summary>
     public partial class AddBicycleWindow : Window
     {
+        private BicycleEditorViewModel _viewModel;
 
-        public EditBicycleViewModel AddBicycleViewModel;
-
-        public AddBicycleWindow()
+        public AddBicycleWindow(BicycleEditorViewModel viewModel)
         {
             InitializeComponent();
-            AddBicycleViewModel = new EditBicycleViewModel();
-            DataContext = AddBicycleViewModel;
+            _viewModel = viewModel;
+            DataContext = _viewModel;
+
+            _viewModel.Saved += OnSaved;
         }
 
-        private void saveBtn_Click(object sender, RoutedEventArgs e)
+        private void OnSaved()
         {
-            AddBicycleViewModel.Save();
+            MessageBox.Show("Cyklen er gemt!", "Gemt", MessageBoxButton.OK, MessageBoxImage.None);
             Close();
-            MessageBox.Show("Kunden er gemt!", "Gemt", MessageBoxButton.OK, MessageBoxImage.None);
-            
         }
     }
 }

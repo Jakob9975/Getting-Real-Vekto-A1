@@ -4,47 +4,30 @@ using WPFVekto.Views;
 
 namespace WPFVekto
 {
-    /// <summary>
-    /// Interaction logic for MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
-        private MainViewModel mainViewModel;
-
+        private MainViewModel _mainViewModel;
 
         public MainWindow()
         {
             InitializeComponent();
 
-            mainViewModel = new MainViewModel();
-            DataContext = mainViewModel;           
+            _mainViewModel = new MainViewModel();
+            DataContext = _mainViewModel;
         }
 
-        private void addCustomerBtn_Click(object sender, RoutedEventArgs e)
+        private void viewCustomersButton_Click(object sender, RoutedEventArgs e)
         {
-            AddCustomerWindow window = new();
-            window.AddCustomerViewModel.SetRepository(mainViewModel.CustomerRepo);
-
+            ViewCustomersWindow window = new ViewCustomersWindow(_mainViewModel.CreateViewCustomersViewModel());
+            window.Owner = this;
             window.ShowDialog();
-          
         }
 
-        private void addBicycleBtn_Click(object sender, RoutedEventArgs e)
+        private void viewBicyclesButton_Click(object sender, RoutedEventArgs e)
         {
-            AddBicycleWindow window = new();
-            window.AddBicycleViewModel.SetRepository(mainViewModel.CustomerRepo, mainViewModel.BicycleRepo);
-
+            ViewBicyclesWindow window = new ViewBicyclesWindow(_mainViewModel.CreateViewBicyclesViewModel());
+            window.Owner = this;
             window.ShowDialog();
-           
-        }
-
-        private void viewCustomerButton_Click(object sender, RoutedEventArgs e)
-        {
-            ViewCustomersWindow window = new();
-            window.ViewCustomersViewModel.SetRepository(mainViewModel.CustomerRepo);
-
-            window.ShowDialog();
-
         }
     }
 }

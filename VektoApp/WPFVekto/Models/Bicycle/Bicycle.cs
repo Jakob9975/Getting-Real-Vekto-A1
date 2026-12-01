@@ -1,36 +1,37 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace WPFVekto.Models
+﻿namespace WPFVekto.Models
 {
     public class Bicycle
     {
-        private static int _tempID = 1;
+        private static int _nextId = 1;
+
         public int Id { get; }
         public string Make { get; set; }
-
         public string Model { get; set; }
 
-        public Customer Owner { get; set; }
+        public Customer? Owner { get; set; }
 
-        public Bicycle(string make = null, string model = null, Customer owner = null)
-            : this(ref _tempID, make, model, owner)
-        {
-            _tempID += 1;
-        }
-
-        public Bicycle(int id, string make = null, string model = null)
-            : this(ref id, make, model, null)
+        public Bicycle(string make, string model, Customer? owner = null)
+            : this(_nextId, make, model, owner)
         {
         }
 
-        public Bicycle(ref int id, string make = null, string model = null, Customer owner = null)
+        public Bicycle(int id, string make, string model, Customer? owner = null)
         {
             Id = id;
             Make = make;
             Model = model;
             Owner = owner;
+
+            if (id >= _nextId)
+            {
+                _nextId = id + 1;
+            }
+        }
+
+        public void UpdateDetails(string make, string model)
+        {
+            Make = make;
+            Model = model;
         }
 
         public override string ToString()

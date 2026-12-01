@@ -15,63 +15,12 @@
         </Grid.RowDefinitions>
 
         <DockPanel Grid.Row="0" Background="#7FFFFFFF" LastChildFill="False">
-            <Button x:Name="addCustomerBtn" Content="Opret kunde" Width="120" Style="{StaticResource OutlineButton}" Click="addCustomerBtn_Click"/>
-            <Button x:Name="viewCustomerButton" Content="Se Kunder" Width="120" Style="{StaticResource OutlineButton}" Click="viewCustomerButton_Click"/>
-            <Button x:Name="addBicycleBtn" Content="Opret cykel" Width="120" Style="{StaticResource OutlineButton}" Click="addBicycleBtn_Click"/>
-
             <Image Source="/Files/Vetko_Logo.png" Margin="10" VerticalAlignment="Center" Width="100" DockPanel.Dock="Right"/>
         </DockPanel>
 
-        <DataGrid x:Name="customerGrid" ItemsSource="{Binding Bicycles}" Grid.Row="1"
-                  AutoGenerateColumns="False" IsReadOnly="True"
-                  Background="{x:Null}" RowBackground="Transparent"
-                  BorderThickness="0"
-                  HeadersVisibility="Column"
-                  GridLinesVisibility="All"
-                  HorizontalGridLinesBrush="#FFEADFC8"
-                  VerticalGridLinesBrush="#FFEADFC8"
-                  RowHeight="56"
-                  ColumnHeaderHeight="44"
-                  CanUserResizeRows="False"
-                  AlternatingRowBackground="#06000000"
-                  AlternationCount="2">
-
-            <!-- Column headers: bold, slightly darker band -->
-            <DataGrid.ColumnHeaderStyle>
-                <Style TargetType="DataGridColumnHeader">
-                    <Setter Property="Background" Value="#FFF5EAD6"/>
-                    <Setter Property="Foreground" Value="#FF1F1F1F"/>
-                    <Setter Property="FontWeight" Value="SemiBold"/>
-                    <Setter Property="Padding" Value="20,0,10,0"/>
-                    <Setter Property="BorderBrush" Value="#FFEADFC8"/>
-                    <Setter Property="BorderThickness" Value="0,0,1,1"/>
-                    <Setter Property="VerticalContentAlignment" Value="Center"/>
-                </Style>
-            </DataGrid.ColumnHeaderStyle>
-
-            <!-- Cells: no blue focus border, soft beige when selected -->
-            <DataGrid.CellStyle>
-                <Style TargetType="DataGridCell">
-                    <Setter Property="BorderThickness" Value="0"/>
-                    <Style.Triggers>
-                        <Trigger Property="IsSelected" Value="True">
-                            <Setter Property="Background" Value="#FFF0E2C4"/>
-                            <Setter Property="Foreground" Value="#FF1F1F1F"/>
-                        </Trigger>
-                    </Style.Triggers>
-                </Style>
-            </DataGrid.CellStyle>
-
-            <DataGrid.Columns>
-                <DataGridTextColumn Header="Odre ID" Width="*" ElementStyle="{StaticResource CellText}"/>
-                <DataGridTextColumn Header="Telefon" Binding="{Binding Owner.PhoneNumber}" Width="*" ElementStyle="{StaticResource CellText}"/>
-                <DataGridTextColumn Header="Kunde" Binding="{Binding Owner.Name}" Width="*" ElementStyle="{StaticResource CellText}"/>
-                <DataGridTextColumn Header="Cykelmærke" Binding="{Binding Make}" Width="*" ElementStyle="{StaticResource CellText}"/>
-                <DataGridTextColumn Header="Cykelmodel" Binding="{Binding Model}" Width="*" ElementStyle="{StaticResource CellText}"/>
-                <DataGridTextColumn Header="Beskrivelse" Width="*" ElementStyle="{StaticResource CellText}"/>
-                <DataGridTextColumn Header="Dato" Width="*" ElementStyle="{StaticResource CellText}"/>
-                <DataGridTextColumn Header="Status" Width="*" ElementStyle="{StaticResource CellText}"/>
-            </DataGrid.Columns>
-        </DataGrid>
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Button x:Name="viewCustomersButton" Content="Se kunder" Width="200" Height="60" Style="{StaticResource OutlineButton}" Click="viewCustomersButton_Click"/>
+            <Button x:Name="viewBicyclesButton" Content="Se cykler" Width="200" Height="60" Style="{StaticResource OutlineButton}" Click="viewBicyclesButton_Click"/>
+        </StackPanel>
     </Grid>
 </Window>
