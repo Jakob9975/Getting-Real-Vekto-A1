@@ -10,12 +10,12 @@ namespace WPFVekto
     public partial class AddBicycleWindow : Window
     {
 
-        public AddBicycleViewModel AddBicycleViewModel;
+        public EditBicycleViewModel AddBicycleViewModel;
 
         public AddBicycleWindow()
         {
             InitializeComponent();
-            AddBicycleViewModel = new AddBicycleViewModel();
+            AddBicycleViewModel = new EditBicycleViewModel();
             DataContext = AddBicycleViewModel;
         }
 

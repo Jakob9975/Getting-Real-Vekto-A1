@@ -4,7 +4,7 @@ using WPFVekto.Models;
 
 namespace WPFVekto.ViewModels
 {
-    public class AddBicycleViewModel : INotifyPropertyChanged
+    public class EditBicycleViewModel : INotifyPropertyChanged
     {
         public event PropertyChangedEventHandler? PropertyChanged;
         protected void OnPropertyChanged(string propertyName = null)

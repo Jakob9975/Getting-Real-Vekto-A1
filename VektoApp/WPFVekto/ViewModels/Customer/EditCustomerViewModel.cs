@@ -7,7 +7,7 @@ using WPFVekto.Models;
 
 namespace WPFVekto.ViewModels
 {
-    public class AddCustomerViewModel : INotifyPropertyChanged
+    public class EditCustomerViewModel : INotifyPropertyChanged
     {
         private CustomerRepository customerRepo;
         public event PropertyChangedEventHandler? PropertyChanged;
