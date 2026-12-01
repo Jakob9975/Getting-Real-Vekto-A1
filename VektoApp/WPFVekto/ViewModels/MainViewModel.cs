@@ -7,6 +7,9 @@ namespace WPFVekto.ViewModels
         public CustomerRepository CustomerRepo { get; }
         public BicycleRepository BicycleRepo { get; }
 
+        private string _customersPath = "../../../Files/Customers.csv";
+        private string _bicyclesPath = "../../../Files/Bicycles.csv";
+
         public MainViewModel()
         {
             // Inttatnisate the repos we will use across the progralm
@@ -14,8 +17,14 @@ namespace WPFVekto.ViewModels
             BicycleRepo = new BicycleRepository(CustomerRepo);
 
             // Fill reepos from files
-            CustomerRepo.LoadFromFile("../../../Files/Customers.csv");
-            BicycleRepo.LoadFromFile("../../../Files/Bicycles.csv");
+            CustomerRepo.LoadFromFile(_customersPath);
+            BicycleRepo.LoadFromFile(_bicyclesPath);
+        }
+
+        public void SaveAll()
+        {
+            CustomerRepo.SaveToFile(_customersPath);
+            BicycleRepo.SaveToFile(_bicyclesPath);
         }
 
         public ViewCustomersViewModel CreateViewCustomersViewModel()
