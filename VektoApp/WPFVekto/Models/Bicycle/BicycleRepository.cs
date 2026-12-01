@@ -8,9 +8,12 @@ namespace WPFVekto.Models
     {
         public ObservableCollection<Bicycle> BicycleList { get; }
 
-        public BicycleRepository()
+        private CustomerRepository? _customerRepo;
+
+        public BicycleRepository(CustomerRepository? customerRepository = null)
         {
             BicycleList = new();
+            _customerRepo = customerRepository;
         }
 
         public void CreateBicycle(Bicycle bicycle)
@@ -74,9 +77,9 @@ namespace WPFVekto.Models
 
             using (StreamWriter writer = new StreamWriter(tempPath))
             {
-                foreach (Bicycle bicyle in BicycleList)
+                foreach (Bicycle bicycle in BicycleList)
                 {
-                    writer.WriteLine($"{bicyle.Id};{bicyle.Make};{bicyle.Model}");
+                    writer.WriteLine($"{bicycle.Id};{bicycle.Make};{bicycle.Model};{bicycle.Owner?.Id}");
                 }
             }
 
@@ -105,10 +108,23 @@ namespace WPFVekto.Models
                     string make = fields[1];
                     string model = fields[2];
 
-                    BicycleList.Add(new Bicycle(id, make, model));
+                    // If a valid customer (owner) id is found, then check if a customer with matching id exits
+                    if (_customerRepo != null 
+                        && int.TryParse(fields[3], out int ownerId) 
+                        && _customerRepo.GetCustomerById(ownerId, out Customer? owner))
+                    {
+                        // If we got here then we have: int ownerId, Customer owner
+                        // Then the loaded bicycle can be created and added to the list as it won't be orphaned! Yay!
+                        BicycleList.Add(new Bicycle(id, make, model, owner));
+                    }
+                    // We have an orphaned bicycle :(
+                    // Then it's up to the user to fix (Perhaps we should tell them somehow)
+                    else
+                    {
+                        BicycleList.Add(new Bicycle(id, make, model));
+                    }
                 }
             }
-
         }
     }
 }

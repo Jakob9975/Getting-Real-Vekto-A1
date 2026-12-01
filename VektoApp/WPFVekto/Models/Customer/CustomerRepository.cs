@@ -105,5 +105,21 @@ namespace WPFVekto.Models
 
             return matchingCustomers;
         }
+
+        // This works like TryParse
+        public bool GetCustomerById(int id, out Customer? result)
+        {
+            foreach (Customer customer in CustomerList)
+            {
+                if (customer.Id == id)
+                {
+                    result = customer;
+                    return true;
+                }
+            }
+
+            result = null;
+            return false;
+        }
     }
 }

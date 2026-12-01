@@ -3,7 +3,6 @@
     public class Customer
     {
         public int Id { get; }
-
         public string Name { get; private set; }
         public string PhoneNumber { get; private set; }
 
