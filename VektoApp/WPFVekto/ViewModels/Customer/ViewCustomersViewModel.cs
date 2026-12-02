@@ -44,9 +44,10 @@ namespace WPFVekto.ViewModels
         {
             EditCustomerViewModel editor = CreateCustomerEditorViewModel(customerItem);
 
-            // Raising the event calls subscribed methods with the editor (ViewCustomersWindow.OpenCustomerEditor).
+            
             if (CustomerEditorRequested != null)
             {
+                // Raising the event calls subscribed methods with the editor (ViewCustomersWindow.OpenCustomerEditor).
                 CustomerEditorRequested(editor);
             }
         }

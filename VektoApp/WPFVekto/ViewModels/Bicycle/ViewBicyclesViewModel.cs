@@ -47,10 +47,9 @@ namespace WPFVekto.ViewModels
         {
             EditBicycleViewModel editor = CreateBicycleEditorViewModel(bicycleItem);
 
-            // Raising the event calls every subscribed method with the editor (ViewBicyclesWindow.OpenBicycleEditor).
-            // The event is null when nobody has subscribed
             if (BicycleEditorRequested != null)
             {
+                // Raising the event calls every subscribed method with the editor (ViewBicyclesWindow.OpenBicycleEditor).
                 BicycleEditorRequested(editor);
             }
         }
