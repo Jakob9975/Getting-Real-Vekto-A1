@@ -62,7 +62,7 @@ namespace WPFVekto.Models
 
                     CustomerList.Add(new Customer(id, name, phoneNumber));
 
-                    if (id > _nextCustomerId)
+                    if (id >= _nextCustomerId)
                     {
                         _nextCustomerId = id + 1;
                     }

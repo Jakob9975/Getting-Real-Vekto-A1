@@ -29,7 +29,7 @@ package Model {
 
     class CustomerRepository {
         - _customerList : List<Customer>
-        - _customerCount: integer
+        - _nextCustomerId: integer
         ---
         + CustomerRepository()
         + GetAllCustomers() : List<Customer>
@@ -52,15 +52,17 @@ package Model {
     }
 
     class RepairOrderRepository {
-        - _repairOrderList : List<RepairOrder> {readOnly}
+        - _repairOrderList : List<RepairOrder>
+        - _nextRepairOrderId: integer
         ---
         + RepairOrderRepository()
         + GetAllRepairOrders() : List<RepairOrder>
+        + GetRepairOrder(orderId : integer) : RepairOrder
         + CreateRepairOrder(customerId : integer, bicycleId : integer,
-          description : string, date : DateTime, status : RepairOrderStatus) : void
-        + UpdateRepairOrder(order : RepairOrder, description : string,
+          description : string, date : DateTime, status : RepairOrderStatus) : RepairOrder
+        + UpdateRepairOrder(orderId : integer, description : string,
           status : RepairOrderStatus) : void
-        + DeleteRepairOrder(order : RepairOrder) : void
+        + DeleteRepairOrder(orderId : integer) : void
     }
 
     class Customer {
@@ -95,7 +97,7 @@ package Model {
         + Date : DateTime {readOnly}
         + Status : RepairOrderStatus
         ---
-        + RepairOrder(customerId : integer, bicycleId : integer, description : string,
+        + RepairOrder(orderId : integer, customerId : integer, bicycleId : integer, description : string,
           date : DateTime, status : RepairOrderStatus)
     }
 }

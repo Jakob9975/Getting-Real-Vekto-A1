@@ -81,7 +81,7 @@ namespace WPFVekto.Models
 
                     BicycleList.Add(new Bicycle(id, make, model));
 
-                    if (id > _nextBicycleId)
+                    if (id >= _nextBicycleId)
                     {
                         _nextBicycleId = id + 1;
                     }
