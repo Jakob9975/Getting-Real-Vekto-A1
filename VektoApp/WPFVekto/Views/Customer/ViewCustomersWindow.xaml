@@ -15,11 +15,13 @@
         </Grid.RowDefinitions>
 
         <DockPanel Grid.Row="0" Background="#7FFFFFFF" LastChildFill="False">
-            <Button x:Name="addCustomerButton" Content="Opret kunde" Width="120" Style="{StaticResource OutlineButton}" Click="addCustomerButton_Click"/>
+            <Button x:Name="addCustomerButton" Content="Opret kunde" Width="120" Style="{StaticResource OutlineButton}" CommandParameter="{Binding}" Command="{Binding AddCustomerCommand}"/>
+            <Button x:Name="editCustomerButton" Content="Rediger kunde" Width="120" Style="{StaticResource OutlineButton}" CommandParameter="{Binding}" Command="{Binding EditCustomerCommand}"/>
+            <Button x:Name="deleteCustomerButton" Content="Slet kunde" Width="120" Style="{StaticResource OutlineButton}" CommandParameter="{Binding}" Command="{Binding DeleteCustomerCommand}"/>
             <Image Source="/Files/Vetko_Logo.png" Margin="10" VerticalAlignment="Center" Width="100" DockPanel.Dock="Right"/>
         </DockPanel>
 
-        <DataGrid x:Name="customerGrid" ItemsSource="{Binding Customers}" Grid.Row="1"
+        <DataGrid x:Name="customerGrid" ItemsSource="{Binding CustomerList.Customers}" Grid.Row="1"
                   AutoGenerateColumns="False" IsReadOnly="True"
                   Background="{x:Null}" RowBackground="Transparent"
                   BorderThickness="0"
@@ -32,9 +34,8 @@
                   CanUserResizeRows="False"
                   AlternatingRowBackground="#06000000"
                   AlternationCount="2" Margin="0,42,298,0"
-                  SelectedItem="{Binding SelectedCustomer}">
+                  SelectedItem="{Binding CustomerList.SelectedCustomer}">
 
-            <!-- Column headers: bold, slightly darker band -->
             <DataGrid.ColumnHeaderStyle>
                 <Style TargetType="DataGridColumnHeader">
                     <Setter Property="Background" Value="#FFF5EAD6"/>
@@ -47,7 +48,6 @@
                 </Style>
             </DataGrid.ColumnHeaderStyle>
 
-            <!-- Cells: no blue focus border, soft beige when selected -->
             <DataGrid.CellStyle>
                 <Style TargetType="DataGridCell">
                     <Setter Property="BorderThickness" Value="0"/>
@@ -67,10 +67,10 @@
         </DataGrid>
         <StackPanel Grid.Row="1" Margin="702,0,0,0" Height="495" VerticalAlignment="Center" Background="#0C000000" >
             <Label Content="Navn"/>
-            <Label Content="{Binding SelectedCustomerName}"/>
+            <Label Content="{Binding CustomerList.SelectedCustomer.Name}"/>
             <Label Content="Telefon"/>
-            <Label Content="{Binding SelectedCustomerPhoneNumber}"/>
+            <Label Content="{Binding CustomerList.SelectedCustomer.PhoneNumber}"/>
         </StackPanel>
-        <TextBox HorizontalAlignment="Left" Grid.Row="1" TextWrapping="Wrap" Text="{Binding CustomerSearch, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Top" Width="702" Height="42"/>
+        <TextBox HorizontalAlignment="Left" Grid.Row="1" TextWrapping="Wrap" Text="{Binding CustomerList.CustomerSearch, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Top" Width="702" Height="42"/>
     </Grid>
 </Window>

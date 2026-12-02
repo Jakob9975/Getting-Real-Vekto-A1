@@ -22,7 +22,6 @@
 
         </Style>
 
-        <!-- Text in every cell: padded and vertically centered -->
         <Style x:Key="CellText" TargetType="TextBlock">
             <Setter Property="Margin" Value="20,0,10,0"/>
             <Setter Property="VerticalAlignment" Value="Center"/>

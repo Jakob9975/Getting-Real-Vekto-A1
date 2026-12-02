@@ -1,31 +1,40 @@
-﻿using System.Collections.ObjectModel;
-using System.ComponentModel;
-using WPFVekto.Models;
-using System.Timers;
+﻿using WPFVekto.Models;
 
 namespace WPFVekto.ViewModels
 {
-    public class MainViewModel : INotifyPropertyChanged
+    public class MainViewModel
     {
-        private CustomerRepository customerRepo = new();
-        public CustomerRepository CustomerRepo { get { return customerRepo; } set; } 
-        private BicycleRepository bicycleRepo = new();
-        public BicycleRepository BicycleRepo { get { return bicycleRepo; } set; }
+        public CustomerRepository CustomerRepo { get; }
+        public BicycleRepository BicycleRepo { get; }
 
-        public event PropertyChangedEventHandler? PropertyChanged;
-        protected void OnPropertyChanged(string propertyName = null)
-        {
-            if (PropertyChanged != null)
-            {
-                PropertyChanged(this, new PropertyChangedEventArgs(propertyName));
-            }
-        }
-
-        public ObservableCollection<Bicycle> Bicycles { get; }
+        private string _customersPath = "../../../Files/Customers.csv";
+        private string _bicyclesPath = "../../../Files/Bicycles.csv";
 
         public MainViewModel()
         {
-            Bicycles = bicycleRepo.BicycleList;
+            // Inttatnisate the repos we will use across the progralm
+            CustomerRepo = new CustomerRepository();
+            BicycleRepo = new BicycleRepository(CustomerRepo);
+
+            // Fill reepos from files
+            CustomerRepo.LoadFromFile(_customersPath);
+            BicycleRepo.LoadFromFile(_bicyclesPath);
+        }
+
+        public void SaveAll()
+        {
+            CustomerRepo.SaveToFile(_customersPath);
+            BicycleRepo.SaveToFile(_bicyclesPath);
+        }
+
+        public ViewCustomersViewModel CreateViewCustomersViewModel()
+        {
+            return new ViewCustomersViewModel(CustomerRepo);
+        }
+
+        public ViewBicyclesViewModel CreateViewBicyclesViewModel()
+        {
+            return new ViewBicyclesViewModel(BicycleRepo, CustomerRepo);
         }
     }
 }
