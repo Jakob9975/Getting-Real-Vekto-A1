@@ -16,8 +16,18 @@ namespace WPFVekto.Models
 
         public void CreateCustomer(string name, string phoneNumber)
         {
-            CustomerList.Add(new Customer(_nextCustomerId ,name, phoneNumber.Replace(" ", "")));
+            CustomerList.Add(new Customer(_nextCustomerId, name, CustomerValidator.NormalizePhoneNumber(phoneNumber)));
             _nextCustomerId += 1;
+        }
+
+        public void UpdateCustomer(Customer customer, string name, string phoneNumber)
+        {
+            customer.UpdateDetails(name, CustomerValidator.NormalizePhoneNumber(phoneNumber));
+        }
+
+        public void DeleteCustomer(Customer customer)
+        {
+            CustomerList.Remove(customer);
         }
 
         public void SaveToFile(string path)
@@ -97,6 +107,22 @@ namespace WPFVekto.Models
             }
 
             return matchingCustomers;
+        }
+
+        // This works like TryParse
+        public bool GetCustomerById(int id, out Customer? result)
+        {
+            foreach (Customer customer in CustomerList)
+            {
+                if (customer.Id == id)
+                {
+                    result = customer;
+                    return true;
+                }
+            }
+
+            result = null;
+            return false;
         }
     }
 }

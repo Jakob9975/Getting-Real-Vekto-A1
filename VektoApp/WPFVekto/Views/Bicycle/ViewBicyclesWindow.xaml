@@ -1,0 +1,81 @@
+<Window x:Class="WPFVekto.Views.ViewBicyclesWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WPFVekto.Views"
+        mc:Ignorable="d"
+        Title="Cykler" Height="600" Width="1000"
+        Background="#FFFCF1DA" FontFamily="Segoe UI" FontSize="14" Foreground="#FF1F1F1F">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0" Background="#7FFFFFFF" LastChildFill="False">
+            <Button x:Name="addBicycleButton" Content="Opret cykel" Width="120" Style="{StaticResource OutlineButton}" CommandParameter="{Binding}" Command="{Binding AddBicycleCommand}"/>
+            <Button x:Name="editBicycleButton" Content="Rediger cykel" Width="120" Style="{StaticResource OutlineButton}" CommandParameter="{Binding}" Command="{Binding EditBicycleCommand}"/>
+            <Button x:Name="deleteBicycleButton" Content="Slet cykel" Width="120" Style="{StaticResource OutlineButton}" CommandParameter="{Binding}" Command="{Binding DeleteBicycleCommand}"/>
+            <Image Source="/Files/Vetko_Logo.png" Margin="10" VerticalAlignment="Center" Width="100" DockPanel.Dock="Right"/>
+        </DockPanel>
+
+        <DataGrid x:Name="bicycleGrid" ItemsSource="{Binding BicycleList.Bicycles}" Grid.Row="1"
+                  AutoGenerateColumns="False" IsReadOnly="True"
+                  Background="{x:Null}" RowBackground="Transparent"
+                  BorderThickness="0"
+                  HeadersVisibility="Column"
+                  GridLinesVisibility="All"
+                  HorizontalGridLinesBrush="#FFEADFC8"
+                  VerticalGridLinesBrush="#FFEADFC8"
+                  RowHeight="56"
+                  ColumnHeaderHeight="44"
+                  CanUserResizeRows="False"
+                  AlternatingRowBackground="#06000000"
+                  AlternationCount="2" Margin="0,42,298,0"
+                  SelectedItem="{Binding BicycleList.SelectedBicycle}">
+
+            <DataGrid.ColumnHeaderStyle>
+                <Style TargetType="DataGridColumnHeader">
+                    <Setter Property="Background" Value="#FFF5EAD6"/>
+                    <Setter Property="Foreground" Value="#FF1F1F1F"/>
+                    <Setter Property="FontWeight" Value="SemiBold"/>
+                    <Setter Property="Padding" Value="20,0,10,0"/>
+                    <Setter Property="BorderBrush" Value="#FFEADFC8"/>
+                    <Setter Property="BorderThickness" Value="0,0,1,1"/>
+                    <Setter Property="VerticalContentAlignment" Value="Center"/>
+                </Style>
+            </DataGrid.ColumnHeaderStyle>
+
+            <DataGrid.CellStyle>
+                <Style TargetType="DataGridCell">
+                    <Setter Property="BorderThickness" Value="0"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Background" Value="#FFF0E2C4"/>
+                            <Setter Property="Foreground" Value="#FF1F1F1F"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </DataGrid.CellStyle>
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Cykelmærke" Binding="{Binding Make}" Width="*" ElementStyle="{StaticResource CellText}"/>
+                <DataGridTextColumn Header="Cykelmodel" Binding="{Binding Model}" Width="*" ElementStyle="{StaticResource CellText}"/>
+                <DataGridTextColumn Header="Kunde" Binding="{Binding OwnerName}" Width="*" ElementStyle="{StaticResource CellText}"/>
+                <DataGridTextColumn Header="Telefon" Binding="{Binding OwnerPhoneNumber}" Width="*" ElementStyle="{StaticResource CellText}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+        <StackPanel Grid.Row="1" Margin="702,0,0,0" Height="495" VerticalAlignment="Center" Background="#0C000000" >
+            <Label Content="Mærke"/>
+            <Label Content="{Binding BicycleList.SelectedBicycle.Make}"/>
+            <Label Content="Model"/>
+            <Label Content="{Binding BicycleList.SelectedBicycle.Model}"/>
+            <Label Content="Ejer"/>
+            <Label Content="{Binding BicycleList.SelectedBicycle.OwnerName}"/>
+            <Label Content="{Binding BicycleList.SelectedBicycle.OwnerPhoneNumber}"/>
+        </StackPanel>
+        <TextBox HorizontalAlignment="Left" Grid.Row="1" TextWrapping="Wrap" Text="{Binding BicycleList.BicycleSearch, UpdateSourceTrigger=PropertyChanged}" VerticalAlignment="Top" Width="702" Height="42"/>
+    </Grid>
+</Window>

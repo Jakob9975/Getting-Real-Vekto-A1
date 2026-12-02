@@ -1,4 +1,4 @@
-﻿/*using WPFVekto.Models;
+﻿using WPFVekto.Models;
 using WPFVekto.ViewModels;
 
 namespace Tests
@@ -6,26 +6,22 @@ namespace Tests
     [TestClass]
     public sealed class TestsCustomerFlow
     {
-        // Try creating a valid customer from UI
         [TestMethod]
         public void CreateValidCustomer()
         {
-            // Arrange
             CustomerRepository customerRepo = new();
-            AddCustomerViewModel viewModel = new(customerRepo);
+            EditCustomerViewModel viewModel = new(customerRepo);
 
-            // Act
-            bool saved = viewModel.EnterCustomerDetails("Anna", "12 34 56 78");
+            viewModel.Name = "Anna";
+            viewModel.PhoneNumber = "12 34 56 78";
+            bool saved = viewModel.Save();
 
-            // Assert
             Assert.IsTrue(saved);
             Assert.HasCount(1, customerRepo.CustomerList);
             Assert.AreEqual("Anna", customerRepo.CustomerList[0].Name);
             Assert.AreEqual("12345678", customerRepo.CustomerList[0].PhoneNumber);
-            Assert.AreEqual("Gemt!", viewModel.StatusFieldContent);
         }
 
-        // Try creating an invalid customer from UI
         [TestMethod]
         [DataRow("1234abcd")]
         [DataRow("1234567")]
@@ -33,54 +29,126 @@ namespace Tests
         [DataRow("")]
         public void CreateInvalidCustomer(string phoneNumber)
         {
-            // Arrange
             CustomerRepository customerRepo = new();
-            AddCustomerViewModel viewModel = new(customerRepo);
+            EditCustomerViewModel viewModel = new(customerRepo);
 
-            // Act
-            bool saved = viewModel.EnterCustomerDetails("Anna", phoneNumber);
+            viewModel.Name = "Anna";
+            viewModel.PhoneNumber = phoneNumber;
+            bool saved = viewModel.Save();
 
-            // Assert
             Assert.IsFalse(saved);
             Assert.IsEmpty(customerRepo.CustomerList);
-            Assert.AreEqual("Kunden kunne ikke gemmes.", viewModel.StatusFieldContent);
+            Assert.AreNotEqual("", viewModel.ValidationMessage);
         }
 
-        // A phone number that is already in use cannot be saved again
         [TestMethod]
         public void DuplicatePhoneNumberIsRejected()
         {
-            // Arrange
             CustomerRepository customerRepo = new();
             customerRepo.CreateCustomer("Bo", "12345678");
-            AddCustomerViewModel viewModel = new(customerRepo);
+            EditCustomerViewModel viewModel = new(customerRepo);
 
-            // Act
-            viewModel.TextBoxName = "Anna";
-            viewModel.TextBoxPhone = "12 34 56 78";
+            viewModel.Name = "Anna";
+            viewModel.PhoneNumber = "12 34 56 78";
 
-            // Assert
             Assert.IsFalse(viewModel.CanSave);
-            Assert.AreEqual("Telefonnummer er allerede i brug.", viewModel.StatusFieldPhoneContent);
+            Assert.AreEqual("Telefonnummer er allerede i brug.", viewModel.ValidationMessage);
             Assert.HasCount(1, customerRepo.CustomerList);
         }
 
-        // Typing a valid name and phone number enables the save button
         [TestMethod]
         public void CanSaveBecomesTrueWithValidInput()
         {
-            // Arrange
             CustomerRepository customerRepo = new();
-            AddCustomerViewModel viewModel = new(customerRepo);
+            EditCustomerViewModel viewModel = new(customerRepo);
 
-            // Act
-            viewModel.TextBoxName = "Anna";
-            viewModel.TextBoxPhone = "12 34 56 78";
+            viewModel.Name = "Anna";
+            viewModel.PhoneNumber = "12 34 56 78";
 
-            // Assert
             Assert.IsTrue(viewModel.CanSave);
-            Assert.AreEqual("", viewModel.StatusFieldPhoneContent);
+            Assert.IsTrue(viewModel.SaveCustomerCommand.CanExecute(viewModel));
+            Assert.AreEqual("", viewModel.ValidationMessage);
+        }
+
+        [TestMethod]
+        public void SaveCommandSavesAndRaisesSaved()
+        {
+            CustomerRepository customerRepo = new();
+            EditCustomerViewModel viewModel = new(customerRepo);
+            bool savedWasRaised = false;
+            viewModel.Saved += () => savedWasRaised = true;
+            viewModel.Name = "Anna";
+            viewModel.PhoneNumber = "12345678";
+
+            viewModel.SaveCustomerCommand.Execute(viewModel);
+
+            Assert.HasCount(1, customerRepo.CustomerList);
+            Assert.IsTrue(savedWasRaised);
+        }
+
+        [TestMethod]
+        public void EditCustomerUpdatesCustomerAndRow()
+        {
+            CustomerRepository customerRepo = new();
+            customerRepo.CreateCustomer("Anna", "12345678");
+            ViewCustomersViewModel viewCustomers = new(customerRepo);
+            CustomerItemViewModel row = viewCustomers.CustomerList.Customers[0];
+            EditCustomerViewModel editor = viewCustomers.CreateCustomerEditorViewModel(row);
+
+            editor.Name = "Anna Hansen";
+            editor.PhoneNumber = "12345678";
+            bool saved = editor.Save();
+
+            Assert.IsTrue(editor.IsEditing);
+            Assert.IsTrue(saved);
+            Assert.HasCount(1, customerRepo.CustomerList);
+            Assert.AreEqual("Anna Hansen", customerRepo.CustomerList[0].Name);
+            Assert.AreEqual("Anna Hansen", row.Name);
+        }
+
+        [TestMethod]
+        public void DeleteSelectedCustomer()
+        {
+            CustomerRepository customerRepo = new();
+            customerRepo.CreateCustomer("Anna", "12345678");
+            customerRepo.CreateCustomer("Bo", "87654321");
+            ViewCustomersViewModel viewCustomers = new(customerRepo);
+            bool canDeleteWithoutSelection = viewCustomers.DeleteCustomerCommand.CanExecute(viewCustomers);
+
+            viewCustomers.CustomerList.SelectedCustomer = viewCustomers.CustomerList.Customers[0];
+            viewCustomers.DeleteCustomerCommand.Execute(viewCustomers);
+
+            Assert.IsFalse(canDeleteWithoutSelection);
+            Assert.HasCount(1, customerRepo.CustomerList);
+            Assert.AreEqual("Bo", customerRepo.CustomerList[0].Name);
+            Assert.HasCount(1, viewCustomers.CustomerList.Customers);
+        }
+
+        [TestMethod]
+        public void AddCommandRequestsCreateEditor()
+        {
+            ViewCustomersViewModel viewCustomers = new(new CustomerRepository());
+            EditCustomerViewModel? requestedEditor = null;
+            viewCustomers.CustomerEditorRequested += editor => requestedEditor = editor;
+
+            viewCustomers.AddCustomerCommand.Execute(viewCustomers);
+
+            Assert.IsNotNull(requestedEditor);
+            Assert.IsFalse(requestedEditor.IsEditing);
+        }
+
+        [TestMethod]
+        public void CustomerSearchFiltersList()
+        {
+            CustomerRepository customerRepo = new();
+            customerRepo.CreateCustomer("Anna", "12345678");
+            customerRepo.CreateCustomer("Bo", "87654321");
+            ViewCustomersViewModel viewCustomers = new(customerRepo);
+
+            viewCustomers.CustomerList.CustomerSearch = "ann";
+
+            Assert.HasCount(1, viewCustomers.CustomerList.Customers);
+            Assert.AreEqual("Anna", viewCustomers.CustomerList.Customers[0].Name);
         }
     }
 }
-*/
