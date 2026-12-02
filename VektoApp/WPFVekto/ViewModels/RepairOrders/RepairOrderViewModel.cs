@@ -1,9 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
-using WPFVekto.Models;
+using WPFVekto.Models.RepairOrders;
 
-namespace WPFVekto.ViewModels
+namespace WPFVekto.ViewModels.RepairOrders
 {
     public class RepairOrderViewModel
     {

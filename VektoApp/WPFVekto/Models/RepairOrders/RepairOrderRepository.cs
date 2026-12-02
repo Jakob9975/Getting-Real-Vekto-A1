@@ -4,7 +4,7 @@ using System.Globalization;
 using System.IO;
 using System.Text;
 
-namespace WPFVekto.Models
+namespace WPFVekto.Models.RepairOrders
 {
     public class RepairOrderRepository : IPersistence
     {

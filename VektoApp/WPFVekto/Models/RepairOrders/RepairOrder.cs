@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace WPFVekto.Models
+namespace WPFVekto.Models.RepairOrders
 {
     public enum RepairOrderStatus
     {
