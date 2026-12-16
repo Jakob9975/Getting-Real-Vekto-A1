@@ -1,5 +1,4 @@
-@startuml SD - bekræftRegistrering
-mainframe sd confirmRegistration
+@startuml
 
 skinparam style strictUML
 skinparam monochrome true
@@ -39,7 +38,7 @@ activate CMD
 note right of CMD
   The button is only enabled when
   CanExecute(vm) = vm.CanSave
-  is true (preconditions in SOC1)
+  is true (preconditions in CO1)
 end note
 
 CMD -> VM : Save()
@@ -66,10 +65,11 @@ VM -> R : CreateBicycle(c)
 activate R
 deactivate R
 
-VM ->] : Saved()
+VM ->o] : OnSaved()
 note right of VM
-  AddBicycleWindow subscribes to Saved
-  and shows "Cyklen er gemt!"
+  Saved() invokes the subscribed
+  OnSaved() event handler in AddBicycleWindow,
+  which shows "Cyklen er gemt!" and closes.
 end note
 
 VM -->> CMD : Save() : true
