@@ -1,0 +1,37 @@
+@startuml Domænemodel - Registrer cykel
+title Domænemodel: Registrer cykel
+
+skinparam style strictUML
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+
+skinparam TitleFontColor black
+
+skinparam class {
+  BackgroundColor white
+  BorderColor black
+  FontColor black
+  AttributeFontColor black
+  HeaderBackgroundColor white
+}
+
+skinparam ArrowColor black
+skinparam ArrowFontColor black
+left to right direction
+hide circle
+hide methods
+hide empty members
+
+class Kunde {
+  navn
+  telefonnummer
+}
+
+class Cykel {
+  mærke
+  model
+}
+
+Kunde "0..1" -- "0..*" Cykel : ejer >
+@enduml

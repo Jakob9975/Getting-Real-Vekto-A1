@@ -24,36 +24,30 @@ Cyklen er gemt med mærke og model og er tilknyttet kunden. Den kan genfindes vi
 
 ## Main scenario
 
-1. Medarbejderen vælger at registrere en ny cykel.
+1. Værkstedsmedarbejderen vælger at registrere en ny cykel.
 2. Systemet beder om cyklens mærke og model.
-3. Medarbejderen indtaster mærke og model.
+3. Værkstedsmedarbejderen indtaster mærke og model.
 4. Systemet validerer oplysningerne og beder om den kunde, cyklen tilhører.
-5. Medarbejderen angiver kundens telefonnummer.
-6. Systemet finder kunden og viser kundens navn til kontrol.
-7. Medarbejderen bekræfter registreringen.
-8. Systemet gemmer cyklen tilknyttet kunden og bekræfter, at cyklen er registreret.
+5. Værkstedsmedarbejderen angiver kundens telefonnummer eller navn.
+6. Systemet viser de kunder, der matcher.
+7. Værkstedsmedarbejderen vælger kunden fra listen.
+8. Værkstedsmedarbejderen bekræfter registreringen.
+9. Systemet gemmer cyklen tilknyttet kunden og bekræfter, at cyklen er registreret.
 
 ## Extensions
 
-**\*a. Medarbejderen annullerer registreringen:**
+**\*a. Værkstedsmedarbejderen annullerer registreringen:**
 1. Systemet afslutter registreringen uden at gemme cyklen.
 
 **4a. Mærke eller model mangler:**
-1. Systemet angiver, hvilke oplysninger der mangler.
-2. Medarbejderen udfylder dem.
+1. Systemet angiver, at mærke eller model mangler.
+2. Værkstedsmedarbejderen udfylder de manglende oplysninger.
 3. Forløbet fortsætter ved trin 4.
 
-**6a. Der findes ingen kunde med telefonnummeret:**
-1. Systemet meddeler, at kunden ikke blev fundet.
-2. Medarbejderen angiver et andet telefonnummer, og forløbet fortsætter ved trin 6. Hvis kunden ikke er registreret, afbrydes forløbet, og kunden oprettes først via *Registrer kunde*.
+**6a. Der findes ingen kunde med det angivne telefonnummer eller navn:**
+1. Systemet viser ingen kunder.
+2. Værkstedsmedarbejderen angiver et andet telefonnummer eller navn, og forløbet fortsætter ved trin 6. Hvis kunden ikke er registreret, afbrydes forløbet, og kunden oprettes først via *Use Case 1: Registrer kunde*.
 
-**7a. Den viste kunde er forkert:**
-1. Medarbejderen angiver et nyt telefonnummer.
-2. Forløbet fortsætter ved trin 6.
-
-**8a. Cyklen kan ikke gemmes:**
-1. Systemet meddeler, at cyklen ikke blev gemt, og beholder de indtastede oplysninger.
-2. Medarbejderen prøver igen fra trin 7.
 
 ## Special requirements
 
@@ -62,7 +56,7 @@ Cyklen er gemt med mærke og model og er tilknyttet kunden. Den kan genfindes vi
 
 ## Technology and data variations
 
-- Kunden kan findes via telefonnummer.
+- Kunden kan findes via telefonnummer eller navn.
 
 ## Frequency of occurrence
 

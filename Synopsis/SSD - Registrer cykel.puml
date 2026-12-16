@@ -1,0 +1,38 @@
+@startuml SSD - Registrer cykel
+title <u>Registrer cykel</u>
+
+skinparam style strictUML
+skinparam monochrome true
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontColor black
+skinparam actor {
+  BackgroundColor white
+  BorderColor black
+  FontColor black
+}
+skinparam participant {
+  BackgroundColor white
+  BorderColor black
+  FontColor black
+}
+skinparam sequence {
+  ArrowColor black
+  LifeLineBorderColor black
+  LifeLineBackgroundColor white
+}
+hide footbox
+
+actor ":Værkstedsmedarbejder" as M
+participant ":System" as S
+
+M -> S : indtastCykeloplysninger(mærke, model)
+
+M -> S : angivKunde(telefonnummerEllerNavn)
+S -->> M : matchende kunder
+
+M -> S : vælgKunde(kunde)
+
+M -> S : bekræftRegistrering()
+S -->> M : bekræftelse
+@enduml
