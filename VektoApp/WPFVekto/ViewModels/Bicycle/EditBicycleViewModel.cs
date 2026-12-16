@@ -90,25 +90,17 @@ namespace WPFVekto.ViewModels
             Validate();
 
             if (!CanSave || CustomerList.SelectedCustomer == null)
-            {
                 return false;
-            }
 
             Customer owner = CustomerList.SelectedCustomer.Customer;
 
             if (_originalBicycle == null)
-            {
                 _bicycleRepo.CreateBicycle(new Bicycle(Make, Model, owner));
-            }
             else
-            {
                 _bicycleRepo.UpdateBicycle(_originalBicycle, Make, Model, owner);
-            }
 
             if (Saved != null)
-            {
                 Saved();
-            }
 
             return true;
         }
